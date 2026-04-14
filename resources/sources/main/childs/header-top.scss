@@ -1,0 +1,4012 @@
+// ============================================================================
+// HEADER TOP - Modern Announcement Bar
+// Sleek gradient with subtle animation
+// ============================================================================
+
+.headerTop {
+    position: relative;
+    z-index: 103;
+    background: linear-gradient(135deg, rgb(var(--colorLv1)) 0%, rgb(var(--colorLv2)) 100%);
+    color: #fff;
+    font-family: var(--fontText);
+    font-size: 0.875rem;
+    overflow: hidden;
+    
+    // Subtle shine effect
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg, 
+            transparent 0%, 
+            rgba(255, 255, 255, 0.08) 50%, 
+            transparent 100%
+        );
+        animation: headerTopShine 8s ease-in-out infinite;
+    }
+    
+    @keyframes headerTopShine {
+        0%, 100% { left: -100%; }
+        50% { left: 100%; }
+    }
+    
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        position: relative;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+    
+    // Slider container
+    &_slider {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        padding-right: 25px;
+    }
+    
+    // Individual slide
+    &_slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transform: translateY(-100%);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        &.active {
+            position: relative;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    &_content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+        flex-wrap: wrap; // Cho phép xuống dòng nếu cần
+    }
+    
+    // Badge - inline span với background và màu riêng
+    &_badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        margin-right: 0.75rem; // Khoảng cách với text
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(4px);
+        border-radius: 100px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        white-space: nowrap;
+        vertical-align: middle;
+        
+        &_icon {
+            width: 14px;
+            height: 14px;
+            color: rgb(var(--colorHighLight));
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        &_text {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: rgb(var(--colorHighLight));
+            text-transform: uppercase;
+        }
+    }
+    
+    // Message link - container chứa tất cả các span
+    &_message_link {
+        display: inline;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.25s ease;
+        font-size: 0.875rem; // Desktop: 14px
+        line-height: 1.5;
+        
+        &:hover {
+            .headerTop_message_text {
+                color: #fff;
+            }
+            
+            .headerTop_message_linkText {
+                transform: translateX(4px);
+                opacity: 0.9;
+            }
+        }
+    }
+    
+    // Message text - inline span
+    &_message_text {
+        display: inline;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.92);
+        white-space: normal;
+        transition: color 0.25s ease;
+        line-height: 1.5;
+        
+        strong {
+            font-weight: 700;
+            color: rgb(var(--colorHighLight));
+        }
+    }
+    
+    // Link text - inline span với mũi tên và màu riêng
+    &_message_linkText {
+        display: inline;
+        position: relative;
+        font-weight: 600;
+        padding-left: 2.5rem; // Padding cho mũi tên
+        margin-left: 0.5rem; // Khoảng cách với text
+        background: transparent;
+        border: none;
+        white-space: normal;
+        color: rgb(var(--colorHighLight));
+        transition: all 0.25s ease;
+        line-height: 1.5;
+        vertical-align: baseline;
+            
+            // Mũi tên dạng dài round đẹp phía trước
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0.5rem;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 20px;
+                height: 2px;
+                background: rgb(var(--colorHighLight));
+                border-radius: 1px;
+            }
+            
+            // Đầu mũi tên - vẽ bằng border để có góc nhọn đẹp
+            &::after {
+                content: '';
+                position: absolute;
+                left: 1.5rem;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 0;
+                height: 0;
+                border-style: solid;
+                border-width: 4px 0 4px 5px;
+                border-color: transparent transparent transparent rgb(var(--colorHighLight));
+            }
+        }
+    
+    &_close {
+        position: absolute;
+        right: 1.5rem; // Bằng padding-right của container
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        background: transparent; // Xóa background
+        border: none; // Xóa border
+        border-radius: 0;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        padding: 0;
+        z-index: 2; // Đảm bảo icon nằm trên slider
+        
+        svg {
+            width: 14px; // Tăng kích thước một chút
+            height: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.2s ease;
+        }
+        
+        &:hover {
+            transform: translateY(-50%) scale(1.1);
+            
+            svg {
+                color: #fff;
+            }
+        }
+        
+        &:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+    }
+    
+    // Responsive
+    @media (max-width: 990px) {
+        .container {
+            height: auto;
+            min-height: 38px;
+        }
+        
+        &_message_text {
+            font-size: 0.8125rem; // 13px
+            line-height: 1.5;
+        }
+        
+        &_message_linkText {
+            font-size: 0.8125rem; // 13px
+            padding: 0 0 0 2rem; // Chỉ có padding-left cho mũi tên
+            margin-left: 0.5rem; // Khoảng cách với text
+            line-height: 1.5;
+            vertical-align: baseline;
+            
+            &::before {
+                width: 20px;
+                height: 2px;
+                left: 0.25rem;
+            }
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            height: auto;
+        }
+        
+        &_close {
+            right: 1rem; // Bằng padding-right của container trên mobile
+        }
+        
+        &_badge {
+            padding: 0.25rem 0.625rem;
+            // Không ẩn badge_text nữa
+        }
+        
+        &_message_text {
+            font-size: 0.8125rem; // 13px
+            line-height: 1.5;
+        }
+        
+        &_message_linkText {
+            font-size: 0.8125rem; // 13px
+            padding-left: 2rem; // Padding cho mũi tên
+            margin-left: 0.5rem; // Khoảng cách với text
+            
+            &::before {
+                width: 18px;
+                height: 2px;
+                left: 0.25rem;
+            }
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .container {
+            height: auto;
+        }
+        
+        &_content {
+            gap: 0.5rem;
+        }
+        
+        &_message_text {
+            font-size: 0.8125rem; // 13px
+            line-height: 1.5;
+        }
+        
+        &_message_linkText {
+            font-size: 0.8125rem; // 13px
+            padding: 0 0 0 2rem; // Chỉ có padding-left cho mũi tên
+            margin-left: 0.5rem; // Khoảng cách với text
+            line-height: 1.5;
+            vertical-align: baseline; // Căn cùng baseline
+            
+            &::before {
+                width: 18px;
+                height: 2px;
+                left: 0.25rem;
+            }
+        }
+    }
+}
+
+// ============================================================================
+// HEADER MAIN - Professional Navigation with Full-Width Dropdown
+// Background: var(--colorLv2) - Dark Blue #0C356A
+// ============================================================================
+$height_headerMain: 64px;
+$height_headerMain_fixed: 56px;
+
+.headerMain {
+    position: relative;
+    z-index: 103;
+    background: rgb(var(--colorLv2));
+    color: #fff;
+    font-family: var(--fontText);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    
+    &.fixed {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(var(--colorLv2), 0.98);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+        
+        .container {
+            height: $height_headerMain_fixed;
+        }
+    }
+    
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: $height_headerMain;
+        gap: 2rem;
+    }
+    
+    // ===== Logo =====
+    &_logo {
+        flex-shrink: 0;
+        
+        .logoMain {
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s ease;
+            
+            &:hover {
+                transform: scale(1.02);
+            }
+        }
+    }
+    
+    // ===== Navigation =====
+    &_nav {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+    
+    &_menu {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    
+    &_menu_item {
+        position: relative;
+        margin: 0 !important;
+        
+        &:hover {
+            .headerMain_menu_link {
+                color: #fff;
+                background: rgba(255, 255, 255, 0.1);
+            }
+            
+            .headerMain_dropdown {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0);
+            }
+            
+            .headerMain_menu_arrow {
+                transform: rotate(180deg);
+            }
+        }
+        
+        // Featured item (Sàn hợp tác)
+        &--featured {
+            .headerMain_menu_link--featured {
+                color: rgb(var(--colorHighLight));
+                font-weight: 600;
+                
+                .headerMain_menu_star {
+                    color: rgb(var(--colorHighLight));
+                }
+                
+                &:hover {
+                    background: rgba(var(--colorHighLight), 0.12);
+                }
+            }
+        }
+    }
+    
+    &_menu_link {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.625rem 0.875rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        
+        &:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+    }
+    
+    &_menu_star {
+        width: 16px;
+        height: 16px;
+        color: rgb(var(--colorHighLight));
+        animation: starPulseShake 2.5s ease-in-out infinite;
+        flex-shrink: 0;
+        display: inline-block;
+        transform-origin: center center;
+        
+        // Tối ưu hiệu suất animation
+        will-change: transform;
+    }
+    
+    // Animation cho ngôi sao - zoom nhẹ và rung lắc nhẹ nhàng
+    @keyframes starPulseShake {
+        0%, 100% {
+            transform: scale(1) rotate(0deg);
+        }
+        20% {
+            transform: scale(1.12) rotate(-2deg);
+        }
+        40% {
+            transform: scale(1.18) rotate(2.5deg);
+        }
+        60% {
+            transform: scale(1.15) rotate(-1.5deg);
+        }
+        80% {
+            transform: scale(1.1) rotate(1deg);
+        }
+    }
+    
+    @keyframes starGlow {
+        0%, 100% {
+            opacity: 0.3;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        50% {
+            opacity: 0.6;
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+    }
+    
+    &_menu_arrow {
+        width: 12px;
+        height: 12px;
+        opacity: 0.5;
+        transition: transform 0.2s ease;
+        margin-left: 0.125rem;
+    }
+    
+    // ===== Dropdown Menu - Elegant Floating Card =====
+    &_dropdown {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%) translateY(8px);
+        min-width: 260px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 
+            0 4px 6px -1px rgba(0, 0, 0, 0.1),
+            0 10px 15px -3px rgba(0, 0, 0, 0.1),
+            0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 200;
+        overflow: hidden;
+        
+        // Bridge for hover - invisible area to maintain hover
+        &::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: transparent;
+        }
+        
+        // Top accent gradient line
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, rgb(var(--colorLv1)), rgb(var(--colorSLv1)));
+        }
+        
+        // Services dropdown (wider)
+        &--services {
+            min-width: 320px;
+            max-width: 380px;
+        }
+    }
+    
+    &_dropdown_inner {
+        padding: 0.625rem;
+        max-height: 420px;
+        overflow-y: auto;
+        
+        // Custom scrollbar
+        &::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+            background: rgba(var(--colorLv1), 0.15);
+            border-radius: 4px;
+        }
+    }
+    
+    // Dropdown group (2-level menu)
+    &_dropdown_group {
+        margin-bottom: 0.5rem;
+        
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+    
+    &_dropdown_group_title {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        color: rgb(var(--colorLv1));
+        padding: 0.625rem 0.75rem 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.85;
+    }
+    
+    &_dropdown_group_items {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    &_dropdown_item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 0.875rem;
+        color: rgb(var(--colorTitle));
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+        
+        &:hover {
+            background: rgba(var(--colorLv1), 0.06);
+            color: rgb(var(--colorLv1));
+            
+            .headerMain_dropdown_icon {
+                background: rgba(var(--colorLv1), 0.12);
+                
+                svg {
+                    color: rgb(var(--colorLv1));
+                }
+            }
+        }
+    }
+    
+    &_dropdown_icon {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(var(--colorLv1), 0.06);
+        border-radius: 8px;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+        
+        svg {
+            width: 18px;
+            height: 18px;
+            color: rgb(var(--colorLv1));
+            transition: color 0.2s ease;
+        }
+    }
+    
+    &_dropdown_text {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.3;
+    }
+    
+    // ===== Actions =====
+    &_actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+    }
+    
+    &_actionItem {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+        flex-shrink: 0;
+        border-radius: 8px;
+        
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        // Login container - Desktop và Mobile (responsive)
+        &--login {
+            width: auto;
+            height: auto;
+            background: transparent;
+            
+            // Bỏ background hover cho login icon
+            &:hover {
+                background: transparent;
+            }
+            
+            // Mobile: Xóa background và border khi active/clicked
+            @media (max-width: 1023px) {
+                &:active,
+                &:focus,
+                &.active {
+                    background: transparent !important;
+                    border: none !important;
+                    outline: none !important;
+                    box-shadow: none !important;
+                }
+            }
+            
+            // Mobile: hiển thị như icon trong mobileActions
+            @media (max-width: 990px) {
+                // Di chuyển vào vị trí mobileActions bằng order hoặc position
+                order: -1; // Đặt trước các elements khác
+            }
+            
+            .loginBox {
+                // Guest state - icon đăng nhập, thiết kế đơn giản tinh tế
+                &:not(.loginBox--loggedIn) {
+                    width: 32px;
+                    height: 32px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: transparent;
+                    border: none;
+                    padding: 0;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                    
+                    &:hover {
+                        opacity: 0.8;
+                    }
+                    
+                    &:active {
+                        opacity: 0.6;
+                        transform: scale(0.95);
+                    }
+                    
+                    svg {
+                        width: 22px;
+                        height: 22px;
+                        color: rgba(255, 255, 255, 0.9);
+                        stroke-width: 2;
+                        transition: all 0.2s ease;
+                    }
+                }
+                
+                // Logged in state
+                &--loggedIn {
+                    width: 100%;
+                    height: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    
+                    .loginBox_trigger {
+                        width: 100%;
+                        height: 100%;
+                        padding: 0;
+                        justify-content: center;
+                        background: transparent;
+                        border: none;
+                        
+                        // Mobile: Xóa background và border khi active/clicked
+                        @media (max-width: 1023px) {
+                            &:active,
+                            &:focus {
+                                background: transparent !important;
+                                border: none !important;
+                                outline: none !important;
+                                box-shadow: none !important;
+                            }
+                        }
+                        
+                        .loginBox_avatar {
+                            width: 32px;
+                            height: 32px;
+                            margin: 0;
+                            
+                            // Mobile: Giảm avatar xuống 28px để cân đối với icon menu
+                            @media (max-width: 1023px) {
+                                width: 28px;
+                                height: 28px;
+                            }
+                        }
+                        
+                        .loginBox_info,
+                        .loginBox_chevron {
+                            display: none;
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Mobile menu toggle (legacy)
+        &--menu {
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        &_bar {
+            width: 20px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 2px;
+            transition: all 0.2s ease;
+        }
+    }
+    
+    // ===== Mobile Actions Group =====
+    &_mobileActions {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        
+        @media (max-width: 990px) {
+            display: flex;
+        }
+    }
+    
+    // Mobile Login Icon - Subtle & balanced
+    &_mobileLogin {
+        // JS sẽ set display: flex khi load xong
+        .loginBox {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            
+            &:hover {
+                opacity: 0.8;
+            }
+            
+            &:active {
+                opacity: 0.6;
+                transform: scale(0.95);
+            }
+            
+            // Guest state - icon only
+            svg {
+                width: 22px;
+                height: 22px;
+                color: rgba(255, 255, 255, 0.9);
+                stroke-width: 2;
+                transition: all 0.2s ease;
+            }
+            
+            // Logged in state
+            &--loggedIn {
+                .loginBox_trigger {
+                    width: 100%;
+                    height: 100%;
+                    padding: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: transparent;
+                    
+                    .loginBox_avatar {
+                        width: 32px;
+                        height: 32px;
+                        margin: 0;
+                        
+                        // Mobile: Giảm avatar xuống 28px để cân đối với icon menu
+                        @media (max-width: 1023px) {
+                            width: 28px;
+                            height: 28px;
+                        }
+                    }
+                    
+                    .loginBox_info,
+                    .loginBox_chevron {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+    
+    // Menu Toggle Button - Refined & subtle
+    &_menuToggle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        gap: 5px;
+        margin-right: -0.5rem; // Để đẩy ra ngoài menu toggle
+        
+        &:active {
+            transform: scale(0.92);
+        }
+        
+        &_bar {
+            height: 2px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 1px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+            
+            &:nth-child(1) {
+                width: 20px;
+            }
+            
+            &:nth-child(2) {
+                width: 14px;
+            }
+            
+            &:nth-child(3) {
+                width: 20px;
+            }
+        }
+    }
+    
+    // Animation khi menu mở - sử dụng class menu-open trên headerMain
+    &.menu-open &_menuToggle {
+        .headerMain_menuToggle_bar {
+            background: rgba(255, 255, 255, 0.8);
+            
+            &:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+                width: 20px;
+            }
+            
+            &:nth-child(2) {
+                opacity: 0;
+                transform: scaleX(0);
+            }
+            
+            &:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+                width: 20px;
+            }
+        }
+    }
+    
+    // ===== Responsive =====
+    @media (max-width: 1199px) {
+        .container {
+            gap: 1.5rem;
+        }
+        
+        &_menu_link {
+            padding: 0.5rem 0.625rem;
+            font-size: 0.875rem;
+        }
+        
+        &_actionItem {
+            width: 36px;
+            height: 36px;
+        }
+    }
+    
+    @media (max-width: 990px) {
+        .container {
+            height: 56px;
+        }
+        
+        &.fixed .container {
+            height: 52px;
+        }
+        
+        // Hide dropdown on tablet/mobile - use mobile menu instead
+        &_dropdown {
+            display: none;
+        }
+    }
+}
+
+// ============================================================================
+// MOBILE NAVIGATION - Refined & Elegant Design
+// Balanced colors, subtle accents
+// ============================================================================
+#nav-mobile {
+    display: none;
+}
+
+// Mobile menu - sử dụng màu hệ thống
+
+.mobileNav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+    
+    // Overlay
+    &_overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        cursor: pointer;
+    }
+    
+    // Drawer - right side
+    &_drawer {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 340px;
+        max-width: 85vw;
+        height: 100%;
+        background: #fff;
+        box-shadow: -2px 0 16px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        z-index: 1;
+        
+        // Top accent line
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, rgb(var(--colorLv1)), rgb(var(--colorSLv1)));
+            z-index: 10;
+        }
+    }
+    
+    // Open state
+    &.show {
+        pointer-events: auto;
+        
+        .mobileNav_overlay {
+            opacity: 1;
+        }
+        
+        .mobileNav_drawer {
+            transform: translateX(0);
+        }
+    }
+    
+    // Header with logo
+    &_header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        margin-top: 3px;
+        position: relative;
+    }
+    
+    &_logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        border-radius: 12px;
+        padding: 6px;
+        
+        .logoMain_logo {
+            height: 55px;
+            width: 55px;
+            background-size: contain !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+    }
+    
+    &_close {
+        position: absolute;
+        right: 1rem;
+        top: 0.75rem;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(var(--colorLv1), 0.08);
+        border: 1px solid rgba(var(--colorLv1), 0.12);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 10; // Nằm lên trên các element khác
+        
+        svg {
+            width: 18px;
+            height: 18px;
+            color: rgb(var(--colorLv1));
+            stroke-width: 2.5;
+        }
+        
+        &:hover {
+            background: rgba(var(--colorLv1), 0.12);
+            border-color: rgba(var(--colorLv1), 0.2);
+            
+            svg {
+                color: rgb(var(--colorLv1));
+            }
+        }
+        
+        &:active {
+            background: rgba(var(--colorLv1), 0.16);
+            transform: translateY(-50%) scale(0.95);
+        }
+    }
+    
+    // CTA buttons - thiết kế mới đẹp và UX tốt
+    &_cta {
+        padding: 1rem;
+        display: flex;
+        gap: 0.75rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 1));
+    }
+    
+    // Login container - xử lý cả guest và logged in
+    &_login {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        
+        &Container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        // Khi đã đăng nhập - hiển thị loginBox (icon user)
+        .loginBox {
+            width: 100%;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            // Guest state - button đăng nhập (khi chưa đăng nhập, loginBox không có trigger, chỉ có svg trực tiếp)
+            &:not(.loginBox--loggedIn) {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                padding: 0 1rem;
+                border-radius: 10px;
+                background: rgba(var(--colorLv1), 0.12);
+                border: 1.5px solid rgba(var(--colorLv1), 0.2);
+                transition: all 0.2s ease;
+                cursor: pointer;
+                
+                &:hover {
+                    background: rgba(var(--colorLv1), 0.16);
+                    border-color: rgba(var(--colorLv1), 0.3);
+                }
+                
+                &:active {
+                    transform: scale(0.98);
+                    background: rgba(var(--colorLv1), 0.2);
+                }
+                
+                svg {
+                    width: 20px;
+                    height: 20px;
+                    color: rgb(var(--colorLv1));
+                    stroke-width: 2.5;
+                    flex-shrink: 0;
+                }
+                
+                span,
+                div {
+                    font-size: 0.875rem;
+                    font-weight: 600;
+                    color: rgb(var(--colorLv1));
+                    white-space: nowrap;
+                }
+                
+                // Nếu có .loginBox_trigger (trường hợp có wrapper)
+                .loginBox_trigger {
+                    width: 100%;
+                    height: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.5rem;
+                    padding: 0;
+                    background: transparent;
+                    border: none;
+                }
+            }
+            
+            // Logged in state - icon user avatar
+            &--loggedIn {
+                .loginBox_trigger {
+                    width: 100%;
+                    height: 100%;
+                    padding: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: transparent;
+                    border-radius: 10px;
+                    transition: all 0.2s ease;
+                    
+                    &:hover {
+                        background: rgba(0, 0, 0, 0.04);
+                    }
+                    
+                    &:active {
+                        transform: scale(0.95);
+                    }
+                    
+                    .loginBox_avatar {
+                        width: 36px;
+                        height: 36px;
+                        margin: 0;
+                        flex-shrink: 0;
+                    }
+                    
+                    .loginBox_info,
+                    .loginBox_chevron {
+                        display: none;
+                    }
+                }
+                
+                // Ẩn dropdown và backdrop trong mobile menu - dùng dropdown của desktop
+                .loginBox_dropdown,
+                .loginBox_backdrop {
+                    display: none !important;
+                }
+            }
+        }
+    }
+    
+    // Đăng tin button - thiết kế mới với color scheme phù hợp nền trắng (giờ là link)
+    &_createBtn {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        height: 40px;
+        padding: 0 1.25rem;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, rgb(var(--colorLv1)), rgba(var(--colorLv1), 0.95));
+        color: #fff;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 0.875rem;
+        font-weight: 700;
+        font-family: var(--fontText);
+        white-space: nowrap;
+        box-shadow: 
+            0 2px 8px rgba(var(--colorLv1), 0.25),
+            0 1px 3px rgba(0, 0, 0, 0.08);
+        position: relative;
+        overflow: hidden;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        &:hover {
+            transform: translateY(-1px);
+            box-shadow: 
+                0 4px 12px rgba(var(--colorLv1), 0.35),
+                0 2px 6px rgba(0, 0, 0, 0.12);
+            
+            &::before {
+                left: 100%;
+            }
+            
+            svg {
+                transform: rotate(90deg) scale(1.1);
+            }
+        }
+        
+        &:active {
+            transform: translateY(0);
+            box-shadow: 
+                0 2px 6px rgba(var(--colorLv1), 0.25),
+                0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        
+        svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 2.5;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            transform: rotate(0deg);
+            color: #fff;
+        }
+        
+        span {
+            font-weight: 700;
+            color: #fff;
+        }
+    }
+    
+    // Khi đã đăng nhập - hiển thị loginBoxMobile (fallback)
+    &_login .loginBoxMobile {
+        width: 100%;
+        
+        .loginBoxMobile_trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.5rem 1rem;
+            background: rgba(var(--colorLv1), 0.08);
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            
+            &:hover {
+                background: rgba(var(--colorLv1), 0.12);
+            }
+            
+            .loginBoxMobile_avatar {
+                width: 28px;
+                height: 28px;
+                flex-shrink: 0;
+            }
+            
+            .loginBoxMobile_name {
+                flex: 1;
+                color: rgb(var(--colorLv1));
+                font-size: 0.875rem;
+                font-weight: 700;
+            }
+        }
+    }
+    
+    // Content - Menu area
+    &_content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0.375rem 0.5rem;
+        
+        // Scrollbar
+        &::-webkit-scrollbar {
+            width: 3px;
+        }
+        
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+        }
+    }
+    
+    &_menu {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    
+    &_item {
+        margin: 0;
+    }
+    
+    // Link - clean & elegant
+    &_link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        color: rgb(var(--colorTitle));
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: all 0.15s ease;
+        cursor: pointer;
+        
+        &:hover,
+        &:active {
+            background: rgba(var(--colorLv1), 0.06);
+            color: rgb(var(--colorLv1));
+            
+            .mobileNav_icon {
+                background: rgba(var(--colorLv1), 0.12);
+                
+                svg {
+                    color: rgb(var(--colorLv1));
+                }
+            }
+        }
+    }
+    
+    // Icon - với màu thương hiệu nhẹ
+    &_icon {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(var(--colorLv1), 0.06);
+        border-radius: 10px;
+        flex-shrink: 0;
+        transition: all 0.15s ease;
+        
+        svg {
+            width: 19px;
+            height: 19px;
+            color: rgb(var(--colorLv1));
+            stroke-width: 1.75;
+        }
+        
+        // Star icon với animation - thiết kế mới phù hợp nền trắng, dùng colorLv1
+        &--star {
+            position: relative;
+            background: linear-gradient(135deg, rgba(var(--colorLv1), 0.12), rgba(var(--colorLv1), 0.18));
+            border-radius: 8px;
+            padding: 2px;
+            
+            svg {
+                color: rgb(var(--colorLv1));
+                animation: starPulseShake 2.5s ease-in-out infinite;
+                transform-origin: center center;
+                will-change: transform;
+                filter: drop-shadow(0 1px 2px rgba(var(--colorLv1), 0.25));
+            }
+            
+            // Thêm hiệu ứng glow nhẹ với colorLv1
+            &::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle, rgba(var(--colorLv1), 0.2), transparent 70%);
+                border-radius: 50%;
+                animation: starGlow 2.5s ease-in-out infinite;
+                pointer-events: none;
+            }
+        }
+    }
+    
+    &_text {
+        flex: 1;
+        line-height: 1.3;
+    }
+    
+    // Toggle - visible chevron - thiết kế lại rõ ràng hơn
+    &_toggle {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(var(--colorLv1), 0.08);
+        border: 1px solid rgba(var(--colorLv1), 0.12);
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        
+        svg {
+            width: 18px;
+            height: 18px;
+            color: rgb(var(--colorLv1));
+            stroke-width: 2.5;
+            transition: transform 0.2s ease;
+        }
+        
+        &:hover {
+            background: rgba(var(--colorLv1), 0.12);
+            border-color: rgba(var(--colorLv1), 0.2);
+            
+            svg {
+                color: rgb(var(--colorLv1));
+            }
+        }
+        
+        &:active {
+            transform: scale(0.95);
+            background: rgba(var(--colorLv1), 0.16);
+        }
+    }
+    
+    // Submenu
+    &_submenu {
+        margin: 0 0.375rem 0.25rem;
+        padding: 0;
+        list-style: none;
+        max-height: 0;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.02);
+        border-radius: 6px;
+        transition: max-height 0.3s ease;
+        
+        &--open {
+            max-height: 500px;
+        }
+        
+        li {
+            margin: 0;
+        }
+        
+        a {
+            display: flex;
+            align-items: center;
+            padding: 0.625rem 1rem 0.625rem 3.5rem;
+            color: rgb(var(--colorText));
+            font-size: 0.875rem;
+            font-weight: 450;
+            text-decoration: none;
+            transition: all 0.15s ease;
+            position: relative;
+            border-radius: 8px;
+            margin: 0.125rem 0.25rem;
+            
+            &::before {
+                content: '';
+                position: absolute;
+                left: 1.75rem;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 5px;
+                height: 5px;
+                background: rgba(var(--colorLv1), 0.3);
+                border-radius: 50%;
+                transition: all 0.15s ease;
+            }
+            
+            &:hover,
+            &:active {
+                background: rgba(var(--colorLv1), 0.06);
+                color: rgb(var(--colorLv1));
+                
+                &::before {
+                    background: rgb(var(--colorLv1));
+                }
+            }
+        }
+    }
+    
+    // Section title
+    &_sectionTitle {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: rgb(var(--colorDesc));
+        padding: 0.75rem 1rem 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+    
+    // Divider
+    &_divider {
+        height: 1px;
+        background: rgba(0, 0, 0, 0.06);
+        margin: 0.375rem 0.75rem;
+    }
+    
+    // Footer
+    &_footer {
+        padding: 0.75rem 1rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        
+        &_text {
+            font-size: 0.6875rem;
+            color: rgb(var(--colorDesc));
+            text-align: center;
+        }
+    }
+}
+
+// Legacy support
+.nav-mobile {
+    @extend .mobileNav;
+    
+    &_bg {
+        @extend .mobileNav_overlay;
+    }
+    
+    &_main {
+        @extend .mobileNav_drawer;
+        
+        &__exit {
+            @extend .mobileNav_close;
+        }
+    }
+}
+
+// ============================================================================
+// LOGO
+// ============================================================================
+.logoMain {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 100px;
+    padding: 3px;
+    width: fit-content;
+    
+    &_logo {
+        background: url(https://hoptackinhdoanh.storage.googleapis.com/storage/images/logo-hoptackinhdoanh-small.webp?123) no-repeat;
+        background-size: 100%;
+        width: 60px;
+        height: 60px;
+        padding: 0 !important;
+        transition: all 0.2s ease;
+        
+        .fixed & {
+            width: 48px;
+            height: 48px;
+        }
+    }
+    
+    .headerMain:not(.fixed) & {
+        transform: translateY(calc(60px - 42px));
+    }
+    
+    .headerMain.fixed & {
+        transform: translateY(calc(48px - 38px));
+    }
+    
+    @media (max-width: 1199px) {
+        &_logo {
+            width: 56px;
+            height: 56px;
+            
+            .fixed & {
+                width: 44px;
+                height: 44px;
+            }
+        }
+        
+        .headerMain:not(.fixed) & {
+            transform: translateY(calc(56px - 40px));
+        }
+        
+        .headerMain.fixed & {
+            transform: translateY(calc(44px - 36px));
+        }
+    }
+    
+    @media (max-width: 990px) {
+        &_logo {
+            width: 50px;
+            height: 50px;
+            
+            .fixed & {
+                width: 42px;
+                height: 42px;
+            }
+        }
+        
+        .headerMain:not(.fixed) & {
+            transform: translateY(calc(50px - 40px));
+        }
+        
+        .headerMain.fixed & {
+            transform: translateY(calc(42px - 38px));
+        }
+    }
+    
+    @media (max-width: 768px) {
+        &_logo {
+            width: 46px;
+            height: 46px;
+        }
+        
+        .headerMain:not(.fixed) & {
+            transform: translateY(calc(46px - 38px));
+        }
+    }
+}
+
+// ============================================================================
+// NORMAL MENU (Legacy Dropdown Support)
+// ============================================================================
+.normalMenu {
+    font-size: 0.875rem;
+    background: #fff;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    position: absolute;
+    width: fit-content;
+    min-width: 220px;
+    max-width: 350px;
+    z-index: 100;
+    display: none;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 0.5rem;
+    margin-top: 8px;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: -8px;
+        left: 0;
+        right: 0;
+        height: 12px;
+        background: transparent;
+    }
+    
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, rgb(var(--colorLv1)), rgb(var(--colorSLv1)));
+    }
+    
+    .headerMain_menu_item:hover & {
+        display: block;
+    }
+    
+    &.right {
+        right: 0;
+        left: auto;
+        transform: none;
+    }
+    
+    > ul {
+        margin: 0;
+        padding: 0;
+        
+        > li {
+            list-style: none;
+            border-radius: 6px;
+            
+            &:hover {
+                background: rgba(var(--colorLv1), 0.06);
+                
+                > a, > div {
+                    color: rgb(var(--colorLv1));
+                }
+                
+                ul {
+                    display: block;
+                }
+            }
+            
+            > a, > div {
+                display: flex;
+                align-items: center;
+                gap: 0.625rem;
+                padding: 0.625rem 0.75rem;
+                color: rgb(var(--colorTitle));
+                font-weight: 500;
+                border-radius: 6px;
+                transition: all 0.15s ease;
+                
+                i {
+                    margin-left: auto;
+                    opacity: 0.5;
+                }
+            }
+            
+            ul {
+                position: absolute;
+                top: 0;
+                left: calc(100% + 0.5rem);
+                margin: 0;
+                padding: 0.5rem;
+                background: #fff;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+                display: none;
+                border-radius: 8px;
+                min-width: 200px;
+                
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    height: 3px;
+                    background: linear-gradient(90deg, rgb(var(--colorLv1)), rgb(var(--colorSLv1)));
+                }
+                
+                li {
+                    list-style: none;
+                    border-radius: 6px;
+                    
+                    &:hover {
+                        background: rgba(var(--colorLv1), 0.06);
+                        
+                        a {
+                            color: rgb(var(--colorLv1));
+                        }
+                    }
+                    
+                    a {
+                        display: block;
+                        padding: 0.5rem 0.75rem;
+                        color: rgb(var(--colorText));
+                        font-weight: 500;
+                        transition: all 0.15s ease;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ============================================================================
+// LIST MENU GROUP
+// ============================================================================
+.listMenuGroup {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 0.875rem;
+    line-height: var(--lineHeightNormal);
+    
+    &_icon {
+        flex: 0 0 1.25rem;
+        height: 1.25rem;
+        margin-top: 0.25rem;
+        
+        svg {
+            color: rgb(var(--colorIcon));
+            width: 100%;
+            height: 100%;
+        }
+    }
+    
+    &_content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        flex-grow: 1;
+        
+        &_title {
+            font-family: var(--fontTitle);
+            font-weight: 700;
+            font-size: 0.9375rem;
+            color: rgb(var(--colorLv1));
+            
+            &_tag {
+                font-weight: 500;
+                background: rgb(var(--colorRed));
+                color: white;
+                padding: 0.125rem 0.5rem;
+                border-radius: 50px;
+                font-size: 0.65rem;
+                margin-left: 0.375rem;
+                vertical-align: middle;
+            }
+        }
+        
+        &_description {
+            font-weight: 500;
+            font-size: 0.8125rem;
+            color: rgb(var(--colorText));
+        }
+    }
+}
+
+// ============================================================================
+// LOGIN BOX (Keep existing - không thay đổi)
+// ============================================================================
+.loginBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    position: relative;
+    gap: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0;
+    border: none;
+    // Đảm bảo không tạo stacking context ảnh hưởng đến dropdown
+    z-index: auto;
+    
+    &:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: scale(1.05);
+        
+        svg {
+            color: #fff;
+        }
+    }
+    
+    &:active {
+        transform: scale(0.95);
+        background: rgba(255, 255, 255, 0.2);
+    }
+    
+    svg {
+        width: 20px;
+        height: 20px;
+        color: rgba(255, 255, 255, 0.9);
+        transition: color 0.2s ease;
+        stroke-width: 2.5;
+    }
+    
+    &--loggedIn {
+        width: auto;
+        height: auto;
+        background: transparent;
+        border-radius: 0;
+        gap: 0.5rem;
+        
+        &:hover {
+            transform: none;
+            background: transparent;
+        }
+        
+        &:active {
+            transform: none;
+            background: transparent;
+        }
+        
+        svg {
+            width: 1.45rem;
+            height: 1.45rem;
+            opacity: var(--opacityNormal);
+            color: rgba(var(--colorBackgroundLv1), 0.5);
+            stroke-width: normal;
+        }
+    }
+    
+    // Responsive
+    @media(max-width: 768px) {
+        width: 36px;
+        height: 36px;
+        
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        &--loggedIn {
+            width: auto;
+            height: auto;
+        }
+    }
+    
+    &_trigger {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0 0.25rem 0.25rem;
+        border-radius: 50px;
+        transition: all 0.2s ease;
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        @media(max-width: 1199px){
+            gap: 0;
+        }
+    }
+    
+    &_avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        // Colorful wave gradient (matching reference image - teal to orange)
+        background: linear-gradient(135deg, 
+            #10b981 0%,      // light green
+            #059669 25%,     // darker green
+            #0d9488 50%,     // teal
+            #f97316 75%,     // orange-red
+            #fb923c 100%     // lighter orange
+        );
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+        flex-shrink: 0;
+        position: relative;
+        transition: all 0.2s ease;
+        
+        // Wave pattern overlay effect
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+        }
+        span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+        &_status {
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 10px;
+            height: 10px;
+            background: rgb(var(--colorSuccess));
+            border: 2px solid rgb(var(--colorLv1));
+            border-radius: 50%;
+            animation: pulse-status 2s infinite;
+            z-index: 2;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+    }
+    
+    // Hover effect for avatar
+    &--loggedIn:hover &_avatar {
+        transform: scale(1.08);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+    
+    // Avatar in headerMain context - ensure border color matches
+    .headerMain &--loggedIn &_avatar_status {
+        border-color: rgb(var(--colorLv2));
+    }
+    
+    @keyframes pulse-status {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+    }
+    
+    &_info {
+        &_name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            max-width: 100px;
+            color: rgb(var(--colorBackgroundLv1));
+        }
+    }
+    
+    &_chevron {
+        width: 12px !important;
+        height: 12px !important;
+        opacity: 0.7;
+        transition: transform 0.2s ease;
+        color: rgb(var(--colorBackgroundLv1)) !important;
+    }
+    
+    &--loggedIn:hover &_chevron {
+        transform: rotate(180deg);
+    }
+    
+    // Dropdown Menu
+    &_dropdown {
+        flex-direction: column;
+        
+        // Desktop styles - CHỈ áp dụng trên desktop (≥1024px)
+        @media (min-width: 1024px) {
+            display: flex; // Desktop dùng visibility để animate
+            position: absolute;
+            // Tăng khoảng cách và thêm padding-top để tạo vùng bridge cho hover
+            top: calc(100% + 16px); // Tăng từ 8px lên 16px
+            right: 0;
+            min-width: 300px;
+            max-width: 380px;
+            max-height: calc(100vh - 120px);
+            width: 300px;
+            background: rgb(var(--colorBackgroundLv1));
+            border-radius: 16px;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.12),
+                0 10px 20px rgba(0, 0, 0, 0.08),
+                0 0 0 1px rgba(0, 0, 0, 0.04);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            // Thêm delay khi đóng để tránh nhấp nháy khi di chuột qua bridge
+            transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.25s, 
+                        visibility 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.25s,
+                        transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.25s;
+            z-index: 1000; // Desktop z-index
+            overflow: visible; // Quan trọng: cho phép bridge hiển thị
+            contain: layout style paint;
+            pointer-events: none;
+            backface-visibility: hidden;
+            -webkit-font-smoothing: antialiased;
+            
+            // Tạo vùng bridge vô hình phía trên dropdown để có thể di chuột từ icon xuống
+            &::before {
+                content: '';
+                position: absolute;
+                top: -16px; // Bridge height = khoảng cách từ icon đến dropdown
+                left: -20px; // Mở rộng sang trái để dễ di chuột hơn
+                right: -20px; // Mở rộng sang phải
+                height: 16px;
+                background: transparent;
+                pointer-events: auto; // Quan trọng: cho phép hover
+                z-index: 1001; // Đảm bảo bridge ở trên
+            }
+        }
+        
+        // Mobile: ẨN HOÀN TOÀN bằng display:none để tránh flash và click vào elements ẩn
+        @media (max-width: 1023px) {
+            // QUAN TRỌNG: display:none để ẩn hoàn toàn, không render gì cả
+            // Override mọi display từ desktop styles
+            display: none !important;
+            
+            // Position và layout cho khi hiển thị - FIXED để thoát khỏi mọi stacking context
+            // QUAN TRỌNG: position: fixed với !important để override desktop absolute
+            position: fixed !important;
+            top: auto !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            max-height: 85vh;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 
+                0 -10px 40px rgba(0, 0, 0, 0.15),
+                0 -4px 16px rgba(0, 0, 0, 0.1);
+            
+            // Ẩn hoàn toàn - sẵn sàng cho animation
+            transform: translateY(100%);
+            opacity: 0;
+            
+            // Base styles cho mobile - z-index cao hơn mobileNav để hiển thị trên menu
+            // QUAN TRỌNG: z-index phải cao hơn mobileNav (z-index: 99999) để hiển thị trên menu
+            z-index: 100000 !important; // Cao hơn mobileNav (z-index: 99999)
+            flex-direction: column;
+            // Loại bỏ contain để tránh tạo stacking context
+            // contain: layout style paint;
+            backface-visibility: hidden;
+            -webkit-font-smoothing: antialiased;
+            
+            padding-bottom: env(safe-area-inset-bottom, 0);
+            padding-top: 0;
+            background: rgb(var(--colorBackgroundLv1));
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            
+            // Handle bar ở trên cùng
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 40px;
+                height: 4px;
+                background: rgba(0, 0, 0, 0.2);
+                border-radius: 100px;
+                z-index: 101;
+                pointer-events: none;
+            }
+        }
+        
+        &_header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #2196F3 0%, #1565C0 50%, #0D47A1 100%);
+            color: #fff !important;
+            position: relative;
+            margin-bottom: 0;
+            transition: all 0.25s ease;
+            overflow: hidden;
+            
+            &::before {
+                content: '';
+                position: absolute;
+                top: -80px;
+                right: -30px;
+                width: 150px;
+                height: 160px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+                z-index: 0;
+            }
+            
+            // Mobile: thêm padding-top cho handle bar
+            @media (max-width: 1023px) {
+                padding-top: 1.5rem; // Thêm padding cho handle bar
+            }
+            
+            &[href] {
+                text-decoration: none;
+                cursor: pointer;
+                padding-right: 3rem;
+                
+                &:hover {
+                    background: linear-gradient(135deg, #42A5F5 0%, #2196F3 50%, #1565C0 100%);
+                }
+            }
+
+            @media(max-width: 1023px) {
+                padding: 1rem 1.25rem;
+                gap: 0.875rem;
+                
+                &[href] {
+                    padding-right: 2.75rem;
+                }
+            }
+            
+            @media(max-width: 768px){
+                padding: 0.875rem 1rem;
+                gap: 0.75rem;
+                
+                &[href] {
+                    padding-right: 2.5rem;
+                }
+            }
+            
+            &_avatar {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.2);
+                border: 3px solid rgba(255, 255, 255, 0.4);
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+                flex-shrink: 0;
+                position: relative;
+                z-index: 1;
+                
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+                span {
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    color: #fff;
+                    text-transform: uppercase;
+                }
+                
+                @media(max-width: 1023px){
+                    width: 44px;
+                    height: 44px;
+                    border-width: 2.5px;
+                    
+                    span {
+                        font-size: 1rem;
+                    }
+                }
+                
+                @media(max-width: 768px){
+                    width: 40px;
+                    height: 40px;
+                    border-width: 2px;
+                    
+                    span {
+                        font-size: 0.9375rem;
+                    }
+                }
+            }
+            
+            &_info {
+                flex: 1;
+                min-width: 0;
+                position: relative;
+                z-index: 1;
+                
+                &_name {
+                    font-size: 1rem;
+                    font-weight: 700;
+                    color: #fff !important;
+                    margin-bottom: 3px;
+                    
+                    @media (max-width: 1023px) {
+                        font-size: 0.9375rem;
+                    }
+                    
+                    @media (max-width: 768px) {
+                        font-size: 0.875rem;
+                    }
+                }
+                &_email {
+                    font-size: 0.8125rem;
+                    color: rgba(255, 255, 255, 0.85) !important;
+                    opacity: 1;
+                    
+                    @media (max-width: 1023px) {
+                        font-size: 0.75rem;
+                    }
+                    
+                    @media (max-width: 768px) {
+                        font-size: 0.6875rem;
+                    }
+                }
+            }
+            
+            &_close {
+                position: absolute;
+                top: 0.875rem;
+                right: 0.875rem;
+                width: 32px;
+                height: 32px;
+                border: none;
+                background: rgba(255, 255, 255, 0.15);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                z-index: 15;
+                
+                svg {
+                    width: 14px;
+                    height: 14px;
+                    color: rgba(255, 255, 255, 0.9);
+                }
+                
+                &:hover {
+                    background: rgba(255, 255, 255, 0.25);
+                    transform: rotate(90deg);
+                }
+                
+                @media (max-width: 1023px) {
+                    top: 1.5rem;
+                    right: 1rem;
+                    width: 36px;
+                    height: 36px;
+                    
+                    svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                }
+                
+                @media (max-width: 768px) {
+                    top: 1.25rem;
+                    right: 0.875rem;
+                    width: 34px;
+                    height: 34px;
+                    
+                    svg {
+                        width: 15px;
+                        height: 15px;
+                    }
+                }
+            }
+            
+            &_arrow {
+                position: absolute;
+                top: 50%;
+                right: 0.75rem;
+                transform: translateY(-50%);
+                width: 18px;
+                height: 18px;
+                color: rgba(255, 255, 255, 0.7);
+                transition: all 0.25s ease;
+                z-index: 1;
+            }
+            
+            &:hover {
+                .loginBox_dropdown_header_arrow {
+                    transform: translateY(-50%) translateX(4px);
+                    color: #fff;
+                }
+            }
+        }
+        
+        &_divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(var(--colorBackgroundLv3), 0.6) 50%, transparent 100%);
+            margin: 0;
+        }
+        
+        &_action {
+            padding: 0.875rem 1rem;
+            background: rgb(var(--colorBackgroundLv1));
+            
+            @media (max-width: 1023px) {
+                padding: 0.75rem 1rem;
+            }
+            
+            @media(max-width: 768px){
+                padding: 0.625rem 0.875rem;
+            }
+        }
+        
+        &_actionBtn {
+            width: 100%;
+            justify-content: center;
+            border: 2px solid rgba(33, 150, 243, 0.4) !important;
+            border-radius: 0.5rem !important;
+            padding-top: 0.625rem !important;
+            padding-bottom: 0.625rem !important;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+            &:hover {
+                border-color: rgba(33, 150, 243, 0.7) !important;
+                }
+            &:active {
+                border-color: rgba(33, 150, 243, 0.5) !important;
+            }
+        }
+        
+        &_menu {
+            padding: 0.375rem 0.5rem;
+            
+            @media (max-width: 1023px) {
+                padding: 0.5rem 0.625rem;
+            }
+            
+            @media (max-width: 768px) {
+                padding: 0.375rem 0.5rem;
+            }
+            
+            &--footer {
+                flex-shrink: 0;
+                border-top: 1px solid rgba(var(--colorBackgroundLv3), 0.4);
+                margin-top: 0.125rem;
+                padding-top: 0.375rem;
+                
+                @media (max-width: 1023px) {
+                    padding-top: 0.5rem;
+                }
+            }
+        }
+        
+        &_item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.625rem 0.75rem;
+            border-radius: 10px;
+            color: rgb(var(--colorText));
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            text-decoration: none;
+            position: relative;
+            
+            @media (max-width: 1023px) {
+                padding: 0.75rem 0.875rem;
+                gap: 0.875rem;
+                font-size: 0.9375rem;
+            }
+            
+            @media (max-width: 768px) {
+                padding: 0.6875rem 0.75rem;
+                gap: 0.75rem;
+                font-size: 0.875rem;
+            }
+            
+            &:hover {
+                background: rgba(var(--colorLv1), 0.06);
+                color: rgb(var(--colorLv1));
+                
+                .loginBox_dropdown_item_icon {
+                    background: rgba(var(--colorLv1), 0.12) !important;
+                    svg {
+                        color: rgb(var(--colorLv1)) !important;
+                    }
+                }
+            }
+            
+            &_icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                background: #fcfcfd !important; // Giống userSidebar: var(--user-gray-50)
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                transition: all 0.2s ease;
+                
+                svg {
+                    width: 17px;
+                    height: 17px;
+                    color: #6c757d !important; // Giống userSidebar: var(--user-gray-500)
+                    transition: color 0.2s ease;
+                    fill: none;
+                    stroke: currentColor;
+                }
+            }
+            
+            &_content {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem;
+                min-width: 0;
+            }
+            
+            &_text {
+                flex: 1;
+            }
+            
+            &_badge {
+                background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%) !important; // Giống userSidebar
+                color: #fff !important;
+                font-size: 0.6875rem;
+                font-weight: 600;
+                padding: 0.125rem 0.5rem;
+                border-radius: 10px;
+                min-width: 18px;
+                text-align: center;
+                box-shadow: 0 2px 6px rgba(244, 67, 54, 0.3);
+                white-space: nowrap;
+            }
+            
+            &_balance {
+                font-size: 0.8rem;
+                font-weight: 600;
+                color: #43A047 !important; // Giống userSidebar
+                white-space: nowrap;
+                margin-left: auto;
+            }
+            
+            &_tag {
+                font-size: 0.5625rem;
+                font-weight: 700;
+                padding: 0.15rem 0.375rem;
+                background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%) !important; // Giống userSidebar
+                color: white !important;
+                border-radius: 4px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-left: auto;
+                box-shadow: 0 1px 4px rgba(244, 67, 54, 0.25);
+                animation: pulse-tag 2s infinite;
+            }
+            
+            @keyframes pulse-tag {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+            
+            &_indicator {
+                width: 6px;
+                height: 6px;
+                background: rgb(var(--colorLv1));
+                border-radius: 50%;
+                flex-shrink: 0;
+            }
+            
+            &--active {
+                background: rgba(var(--colorLv1), 0.1);
+                color: rgb(var(--colorLv2));
+                
+                .loginBox_dropdown_item_icon {
+                    background: linear-gradient(135deg, rgb(var(--colorLv1)) 0%, rgb(var(--colorLv2)) 100%) !important;
+                    box-shadow: 0 2px 8px rgba(var(--colorLv1), 0.3);
+                    svg {
+                        color: #fff !important;
+                    }
+                }
+            }
+            
+            &--danger {
+                &:hover {
+                    background: rgba(244, 67, 54, 0.08);
+                    color: #D32F2F; // Giống userSidebar
+                    .loginBox_dropdown_item_icon {
+                        background: rgba(244, 67, 54, 0.12) !important;
+                        svg {
+                            color: #D32F2F !important; // Giống userSidebar
+                        }
+                    }
+                }
+            }
+            
+            &--highlight {
+                .loginBox_dropdown_item_icon--highlight {
+                    background: linear-gradient(135deg, rgba(255, 183, 77, 0.15) 0%, rgba(255, 152, 0, 0.12) 100%) !important;
+                    svg {
+                        color: #F57C00 !important; // Giống userSidebar
+                    }
+                }
+                &:hover {
+                    background: rgba(255, 152, 0, 0.08);
+                    color: #E65100;
+                    .loginBox_dropdown_item_icon--highlight {
+                        background: linear-gradient(135deg, #FFB74D 0%, #FFA726 100%) !important;
+                        box-shadow: 0 2px 8px rgba(255, 152, 0, 0.25);
+                        svg {
+                            color: #fff !important;
+                        }
+                    }
+                }
+            }
+            
+            &_arrow {
+                width: 16px;
+                height: 16px;
+                color: #adb5bd; // Giống userSidebar: var(--user-gray-400)
+                flex-shrink: 0;
+                transition: all 0.2s ease;
+                margin-left: auto;
+            }
+            
+            &:hover &_arrow {
+                transform: translateX(3px);
+                color: rgb(var(--colorLv1));
+            }
+        }
+        
+        &_section {
+            padding: 0.25rem 0;
+            flex-shrink: 0;
+            
+            @media (max-width: 1023px) {
+                padding: 0.375rem 0;
+            }
+            
+            &_title {
+                font-size: 0.6875rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.75px;
+                color: rgb(var(--colorDesc));
+                padding: 0.5rem 1rem 0.375rem;
+                margin: 0;
+                position: sticky;
+                top: 0;
+                background: rgb(var(--colorBackgroundLv1));
+                z-index: 10;
+
+                @media (max-width: 1023px) {
+                    padding: 0.625rem 1rem 0.5rem;
+                    font-size: 0.75rem;
+                }
+
+                @media(max-width: 768px){
+                    padding: 0.5rem 0.875rem 0.375rem;
+                    font-size: 0.6875rem;
+                }
+            }
+        }
+        
+        &_content {
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex: 1;
+            min-height: 0;
+            
+            @media (max-width: 1023px) {
+                padding-bottom: env(safe-area-inset-bottom, 0);
+            }
+            
+            &::-webkit-scrollbar {
+                width: 3px !important;
+            }
+            
+            &::-webkit-scrollbar-track {
+                background: transparent !important;
+            }
+            
+            &::-webkit-scrollbar-thumb {
+                background: rgba(var(--colorDesc), 0.15) !important;
+                border-radius: 1.5px !important;
+            }
+            
+            scrollbar-width: thin !important;
+            scrollbar-color: rgba(var(--colorDesc), 0.15) transparent !important;
+        }
+    }
+    
+    // Desktop hover VÀ active (để nút close hoạt động)
+    @media (min-width: 1024px) {
+        // Hover vào loginBox hoặc dropdown đều giữ dropdown mở
+        &--loggedIn:hover &_dropdown,
+        &--loggedIn.active &_dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+            // Không delay khi mở để responsive
+            transition-delay: 0s;
+        }
+        
+        // Khi hover vào dropdown (bao gồm bridge), giữ dropdown mở (quan trọng để di chuột từ icon xuống)
+        &_dropdown:hover {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            transition-delay: 0s !important;
+        }
+        
+        // Tạo vùng hover mở rộng phía dưới loginBox để giữ hover state khi di chuột xuống dropdown
+        &--loggedIn::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px; // Mở rộng vùng hover rộng hơn
+            height: 20px; // Đủ để cover khoảng cách đến dropdown
+            background: transparent;
+            pointer-events: auto;
+            z-index: 999; // Dưới dropdown nhưng trên các elements khác
+        }
+        
+        // Force close - khi click nút close trên desktop, ẩn dropdown ngay cả khi đang hover
+        &--loggedIn.force-close &_dropdown {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            transform: translateY(-10px) !important;
+            transition-delay: 0s !important; // Đóng ngay lập tức khi force close
+            
+            // Ẩn bridge khi force close
+            &::before {
+                pointer-events: none !important;
+            }
+        }
+        
+        &--loggedIn.force-close &_backdrop {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+    }
+    
+    // Mobile active state (khi click) - chỉ áp dụng trên mobile
+    @media (max-width: 1023px) {
+        &--loggedIn.active &_dropdown {
+            // QUAN TRỌNG: Override display:none để hiển thị
+            display: flex !important;
+            flex-direction: column !important;
+            
+            // Position và layout - fixed để thoát khỏi stacking context của mobileNav
+            // QUAN TRỌNG: position fixed với !important để override mọi rule khác (kể cả desktop absolute)
+            position: fixed !important;
+            top: auto !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            // Z-index cao hơn mobileNav (z-index: 99999) để hiển thị trên menu
+            z-index: 100000 !important;
+            
+            // Loại bỏ contain để tránh tạo stacking context
+            contain: none !important;
+            
+            // Hiển thị dropdown
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translateY(0) !important;
+            pointer-events: auto !important;
+            
+            // Animation mượt mà từ dưới lên
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        
+        // Backdrop cũng cần z-index cao hơn mobileNav
+        &--loggedIn.active &_backdrop {
+            z-index: 99999 !important; // Cao hơn mobileNav (99999) nhưng dưới dropdown (100000)
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+    }
+    
+    &_backdrop {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10000; // Cao hơn mobileNav (z-index: 99999 nhưng drawer chỉ z-index: 1) và dưới dropdown
+        background: rgba(var(--colorModalBackdrop), var(--colorModalBackdropOpacity));
+        backdrop-filter: blur(8px);
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        
+        // Desktop: Ẩn hoàn toàn backdrop (không cần backdrop trên desktop)
+        @media (min-width: 1024px) {
+            display: none !important;
+        }
+        
+        // Mobile: chỉ hiển thị khi active
+        @media (max-width: 1023px) {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+        }
+    }
+    
+    // Mobile: chỉ hiển thị backdrop khi active
+    @media (max-width: 1023px) {
+        &--loggedIn.active &_backdrop {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+    }
+    
+    @media (max-width: 1199px) {
+        &_info_name {
+            display: none;
+        }
+        &_chevron {
+            display: none;
+        }
+    }
+}
+
+// ============================================================================
+// BACKGROUND SEARCH VIEW
+// ============================================================================
+$distanceWrapSearchBoxMobile: 3.5rem;
+$heighSearchBox: 4.25rem;
+
+.backgroundOfSearchViewBefore {
+    width: 100%;
+    height: 85px;
+    background:
+        linear-gradient(to top, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.25)),
+        url('https://hoptackinhdoanh.storage.googleapis.com/storage/images/background-banner.webp') no-repeat;
+    background-position: 100%;
+    background-size: cover;
+    position: relative;
+    margin-bottom: 0;
+    
+    @media(max-width: 1199px){
+        height: 80px;
+    }
+    @media(max-width: 990px){
+        height: 75px;
+    }
+    @media(max-width: 768px){
+        height: 70px;
+    }
+}
+
+.searchViewBefore {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    border-radius: var(--radiusNormal);
+    
+    &_showBox {
+        display: flex;
+        align-items: center;
+        position: relative;
+        width: 100%;
+        padding: 0;
+        height: calc($heighSearchBox - 0.75rem);
+        background: rgb(var(--colorBackgroundLv1));
+        transition: all 0.3s ease;
+        border-radius: var(--radiusNormal);
+        border: 2px solid rgb(var(--colorBackgroundLv3));
+        box-shadow: 0 7.5px 15px rgb(var(--colorBackgroundLv2));
+        
+        &:hover {
+            border: 2px solid rgb(var(--colorLv2));
+            button {
+                background: linear-gradient(45deg, rgba(var(--colorButtonLv2), var(--opacityNormal)), rgba(var(--colorButtonLv2), var(--opacityNormal))) !important;
+                color: $bg-02 !important;
+                svg {
+                    color: inherit !important;
+                }
+            }
+        }
+        
+        input, &_typeBox, &_inputBox_button {
+            color: rgba(var(--colorText), var(--opacityNormal));
+            font-size: calc(var(--fontSizeNormal) - 0.05rem);
+            font-weight: 500;
+        }
+        
+        &_typeBox {
+            width: fit-content;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 0.75rem 0 1rem;
+            height: 100%;
+            position: relative;
+            cursor: pointer;
+            gap: 1rem;
+            height: 25px;
+            
+            &:dir(ltr), [dir="ltr"] & {
+                border-right: 1px solid rgba(var(--colorText), 0.2);
+            }
+            &:dir(rtl), [dir="rtl"] & {
+                border-left: 1px solid rgba(var(--colorText), 0.2);
+            }
+            
+            &_text {
+                white-space: nowrap;
+            }
+            
+            svg {
+                color: rgb(var(--colorIcon));
+                width: 16px;
+                height: 16px;
+            }
+            
+            &_list {
+                position: absolute;
+                overflow: hidden;
+                visibility: hidden;
+                min-width: fit-content;
+                width: 100%;
+                height: auto;
+                padding: 0.45rem 0;
+                background: rgb(var(--colorBackgroundLv2));
+                z-index: 999;
+                border-radius: var(--radiusNormal);
+                flex-direction: column;
+                box-shadow: 0 0 7px var(--colorShadow);
+                color: rgb(var(--colorText));
+                top: calc($heighSearchBox - 0.625rem - 20px);
+                left: 0;
+                
+                &.active {
+                    visibility: visible;
+                }
+                
+                &:dir(rtl), [dir="rtl"] & {
+                    left: unset;
+                    right: 0;
+                }
+                
+                &_item {
+                    padding: 0.35rem 1rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    cursor: pointer;
+                    white-space: nowrap;
+                    
+                    &:before {
+                        content: '';
+                        color: transparent;
+                        border: 1px solid rgb(var(--colorText));
+                        width: 15px;
+                        height: 15px;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 50%;
+                    }
+                    
+                    &.selected, &:hover {
+                        color: rgb(var(--colorLv1));
+                        font-weight: 800;
+                        &:before {
+                            border: 5px solid rgb(var(--colorLv1));
+                        }
+                    }
+                }
+            }
+        }
+        
+        &_inputBox {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            
+            input {
+                background: transparent;
+                border: none;
+                padding: 0.5rem 1rem;
+                min-width: 450px;
+                &::placeholder {
+                    color: rgba(var(--colorText), var(--opacityNormal));
+                }
+            }
+            
+            &_button {
+                background: transparent;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                width: fit-content;
+                border: none;
+                outline: none;
+                gap: 0.5rem;
+                height: calc($heighSearchBox - 12px);
+                padding: 0 1rem 0 1rem;
+                color: inherit;
+                cursor: pointer;
+                font-weight: 500;
+                font-family: var(--fontText);
+                font-size: calc(var(--fontSizeNormal) - 0.05rem);
+                
+                &:dir(ltr), [dir="ltr"] & {
+                    border-radius: 0 0.5rem 0.5rem 0;
+                }
+                &:dir(rtl), [dir="rtl"] & {
+                    border-radius: 0.5rem 0 0 0.5rem;
+                }
+                
+                svg {
+                    width: 1.1rem;
+                    height: 1.1rem;
+                    color: rgb(var(--colorIcon));
+                }
+                
+                span {
+                    width: fit-content;
+                    white-space: nowrap;
+                }
+            }
+            
+            &_list {
+                position: absolute;
+                overflow: hidden;
+                width: 100%;
+                height: auto;
+                opacity: 1;
+                visibility: visible;
+                transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+                background: rgb(var(--colorBackgroundLv2));
+                z-index: 998;
+                border-radius: 0 0 var(--radiusNormal) var(--radiusNormal);
+                box-shadow: 0 0 7px var(--colorShadow);
+                top: calc($heighSearchBox - 0.625rem - 3px);
+                left: 0;
+                padding: 0;
+
+                &.active {
+                    opacity: 1;
+                    visibility: visible;
+                    transition: opacity 0.2s ease, visibility 0s linear 0s;
+                }
+
+                .loadingBox {
+                    display: none;
+                    width: 0;
+                    height: 0;
+                    z-index: 2;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    scale: 1;
+                    .loadingIcon {
+                        z-index: 2;
+                        scale: 0.6;
+                        top: 40%;
+                        left: 50%;
+                        transform: translate3d(-50%, -50%, 0);
+                    }
+                    &_backgroundBlur {
+                        width: 100%;
+                        height: 100%;
+                        position: absolute;
+                        z-index: 1;
+                        background: rgba(var(--colorBackgroundLv2), 0.5);
+                        top: 0;
+                        left: 0;
+                        backdrop-filter: blur(5px);
+                    }
+                    &.show {
+                        display: flex;
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+            
+                &:dir(rtl), [dir="rtl"] & {
+                    left: unset;
+                    right: 0;
+                }
+            }
+        }
+    }
+    
+    &_clear {
+        height: 50px;
+        width: 50px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        svg {
+            color: rgb(var(--colorIcon));
+            width: 22px;
+            height: 22px;
+            transition: all 0.3s ease;
+        }
+        &:hover {
+            svg {
+                color: rgb(var(--colorLv2));
+            }
+        }
+    }
+    
+    @media(max-width: 990px){
+        &:not(.container &){
+            width: calc(100% - 2rem);
+        }
+        &_showBox {
+            &_inputBox {
+                input {
+                    min-width: unset;
+                }
+            }
+        }
+        &_clear {
+            width: 48px;
+            height: 48px;
+            svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+    }
+}
+
+// ============================================================================
+// BUTTON CREATE POST - Nổi bật với colorHighLight
+// Thiết kế đặc biệt với hiệu ứng glow và shimmer
+// ============================================================================
+.buttonCreatePost {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    height: 32px; // Giảm từ 38px xuống 32px để cân đối với icon và avatar
+    background: rgb(var(--colorHighLight));
+    border: none;
+    border-radius: 100px;
+    color: rgb(var(--colorLv2));
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-family: var(--fontText);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    outline: none;
+    overflow: hidden;
+    box-shadow: 
+        0 2px 8px rgba(var(--colorHighLight), 0.3),
+        0 4px 16px rgba(var(--colorHighLight), 0.2);
+    
+    // Shimmer effect
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.4) 50%,
+            transparent 100%
+        );
+        transition: left 0.5s ease;
+    }
+
+    &_text {
+        padding: 0;
+        line-height: 1;
+        color: rgb(var(--colorLv2));
+        position: relative;
+        z-index: 1;
+    }
+
+    svg, .buttonCreatePost_icon {
+        width: 18px;
+        height: 18px;
+        color: rgb(var(--colorLv2));
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+        stroke-width: 2.5;
+        position: relative;
+        z-index: 1;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 
+            0 4px 12px rgba(var(--colorHighLight), 0.4),
+            0 8px 24px rgba(var(--colorHighLight), 0.25);
+        
+        &::before {
+            left: 100%;
+        }
+        
+        svg {
+            transform: rotate(90deg);
+        }
+    }
+    
+    &:active {
+        transform: translateY(0);
+        box-shadow: 
+            0 2px 6px rgba(var(--colorHighLight), 0.3),
+            0 4px 12px rgba(var(--colorHighLight), 0.2);
+    }
+    
+    // Pulse animation for attention
+    &::after {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        border-radius: 100px;
+        background: rgb(var(--colorHighLight));
+        opacity: 0;
+        z-index: -1;
+        animation: buttonPulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes buttonPulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0;
+        }
+        50% {
+            transform: scale(1.05);
+            opacity: 0.3;
+        }
+    }
+    
+    @media(max-width: 768px){
+        height: 34px;
+        padding: 0.4375rem 0.875rem;
+        font-size: 0.8125rem;
+        gap: 0.375rem;
+        
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+}
+
+// ============================================================================
+// USER ACTIONS GROUP - Header Actions Container
+// ============================================================================
+.headerUserActions {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+    
+    @media(max-width: 768px) {
+        gap: 0.25rem;
+    }
+}
+
+// ============================================================================
+// NOTIFICATION BELL ICON - Clean Minimal Style (Matching Reference Image)
+// ============================================================================
+.headerNotification {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+    
+    &_icon {
+        width: 20px;
+        height: 20px;
+        color: #1a1a1a;
+        transition: all 0.2s ease;
+        stroke-width: 1.5;
+    }
+    
+    // Badge for unread notifications
+    &_badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        background: #ef4444;
+        color: #fff;
+        font-size: 0.625rem;
+        font-weight: 700;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        
+        &:empty {
+            display: none;
+        }
+    }
+    
+    &:hover {
+        background: rgba(0, 0, 0, 0.05);
+        
+        .headerNotification_icon {
+            color: #000;
+        }
+    }
+    
+    &:active {
+        transform: scale(0.95);
+        background: rgba(0, 0, 0, 0.08);
+    }
+    
+    // Has unread state
+    &--hasUnread {
+        .headerNotification_icon {
+            color: #1a1a1a;
+        }
+    }
+    
+    // In headerMain context (dark background)
+    .headerMain & {
+        .headerNotification_icon {
+            color: rgba(255, 255, 255, 0.85);
+        }
+        
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            
+            .headerNotification_icon {
+                color: #fff;
+            }
+        }
+        
+        .headerNotification_badge {
+            border-color: rgb(var(--colorLv2));
+        }
+    }
+    
+    @media(max-width: 768px) {
+        width: 36px;
+        height: 36px;
+        
+        .headerNotification_icon {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .headerNotification_badge {
+            top: 6px;
+            right: 6px;
+            min-width: 16px;
+            height: 16px;
+            font-size: 0.5625rem;
+            border-width: 1.5px;
+        }
+    }
+}
+
+// ============================================================================
+// USER AVATAR BUTTON - Circular Avatar with Teal-Green Wave Gradient
+// (Matching Reference Image - colorful wave design)
+// ============================================================================
+.headerUserAvatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+    
+    &_image {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        position: relative;
+        
+        // Colorful wave gradient (matching reference image - teal to orange)
+        background: linear-gradient(135deg, 
+            #10b981 0%,      // light green
+            #059669 25%,     // darker green
+            #0d9488 50%,     // teal
+            #f97316 75%,     // orange-red
+            #fb923c 100%     // lighter orange
+        );
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+        }
+        
+        // Default icon when no image
+        svg {
+            width: 20px;
+            height: 20px;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        
+        // User initials
+        span {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: -0.025em;
+            position: relative;
+            z-index: 1;
+        }
+        
+        // Wave pattern overlay effect
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+    }
+    
+    // Online status indicator
+    &_status {
+        position: absolute;
+        bottom: 2px;
+        right: 2px;
+        width: 10px;
+        height: 10px;
+        background: #10b981;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        z-index: 2;
+        
+        &--offline {
+            background: #9ca3af;
+        }
+        
+        &--busy {
+            background: #ef4444;
+        }
+    }
+    
+    &:hover {
+        .headerUserAvatar_image {
+            transform: scale(1.08);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+    }
+    
+    &:active {
+        .headerUserAvatar_image {
+            transform: scale(0.95);
+        }
+    }
+    
+    // Guest/Login state
+    &--guest {
+        .headerUserAvatar_image {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+            box-shadow: 0 2px 6px rgba(107, 114, 128, 0.25);
+        }
+        
+        &:hover .headerUserAvatar_image {
+            box-shadow: 0 4px 12px rgba(107, 114, 128, 0.35);
+        }
+    }
+    
+    // In headerMain context
+    .headerMain & {
+        .headerUserAvatar_status {
+            border-color: rgb(var(--colorLv2));
+        }
+    }
+    
+    @media(max-width: 768px) {
+        width: 36px;
+        height: 36px;
+        
+        .headerUserAvatar_image {
+            width: 32px;
+            height: 32px;
+            
+            svg {
+                width: 18px;
+                height: 18px;
+            }
+            
+            span {
+                font-size: 0.75rem;
+            }
+        }
+        
+        .headerUserAvatar_status {
+            width: 8px;
+            height: 8px;
+            border-width: 1.5px;
+        }
+    }
+}
+
+// ============================================================================
+// HEADER MAIN ACTIONS - Integration Styles for headerMain
+// ============================================================================
+.headerMain {
+    .headerMain_actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-shrink: 0;
+        
+        @media(max-width: 768px) {
+            gap: 0.5rem;
+        }
+    }
+}
+
+// ============================================================================
+// LIGHT BACKGROUND CONTEXT - For use in light headers/sections
+// ============================================================================
+.headerActions--light {
+    .buttonCreatePost {
+        background: #f5f5f5;
+        color: #1a1a1a;
+        
+        .buttonCreatePost_text {
+            color: #1a1a1a;
+        }
+        
+        svg {
+            color: #1a1a1a;
+        }
+        
+        &:hover {
+            background: #ebebeb;
+            transform: translateY(-1px);
+        }
+        
+        &:active {
+            transform: translateY(0);
+            background: #e5e5e5;
+        }
+    }
+    
+    .headerNotification {
+        .headerNotification_icon {
+            color: #666;
+        }
+        
+        &:hover {
+            background: rgba(0, 0, 0, 0.04);
+            
+            .headerNotification_icon {
+                color: #333;
+            }
+        }
+    }
+}
+
+// ============================================================================
+// ICON MENU MOBILE
+// ============================================================================
+.iconMenuMobile {
+    padding: 10px 0 10px 30px;
+    height: 40px;
+    > div {
+        padding-right: 0 !important;
+    }
+    svg {
+        width: 1.4rem !important;
+        height: 1.4rem !important;
+        color: white !important;
+    }
+    @media(max-width: 768px){
+        padding: 10px 0 10px 20px;
+        svg {
+            width: 1.35rem !important;
+            height: 1.35rem !important;
+        }
+    }
+}
+
+// ============================================================================
+// LOGIN BOX MOBILE (Bottom Navigation)
+// ============================================================================
+.loginBoxMobile {
+    position: relative;
+    cursor: pointer;
+    
+    &_trigger {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+    }
+    
+    &_avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgb(var(--colorHighLight)) 0%, rgb(var(--colorSLv1)) 100%);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        position: relative;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        span {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: rgb(var(--colorLv2));
+            text-transform: uppercase;
+        }
+        &_status {
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 8px;
+            height: 8px;
+            background: rgb(var(--colorSuccess));
+            border: 2px solid rgb(var(--colorBackgroundLv1));
+            border-radius: 50%;
+        }
+    }
+    
+    &_name {
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: rgb(var(--colorText));
+        max-width: 60px;
+        text-align: center;
+    }
+    
+    &_backdrop {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(var(--colorModalBackdrop), var(--colorModalBackdropOpacity));
+        backdrop-filter: blur(8px);
+        z-index: 9998;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        
+        &.active {
+            display: block;
+            opacity: 1;
+        }
+    }
+    
+    &_modal {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgb(var(--colorBackgroundLv1));
+        border-radius: 20px 20px 0 0;
+        z-index: 9999;
+        transform: translateY(100%);
+        transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        max-height: 85vh;
+        overflow-y: auto;
+        box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.12);
+        padding-bottom: env(safe-area-inset-bottom, 20px);
+        
+        &.active {
+            transform: translateY(0);
+        }
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 4px;
+            background: rgba(var(--colorBackgroundLv3), 0.6);
+            border-radius: 100px;
+            z-index: 10;
+        }
+        
+        &_header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.75rem 1.25rem 1.25rem;
+            position: relative;
+            background: linear-gradient(135deg, #2196F3 0%, #1565C0 50%, #0D47A1 100%);
+            color: #fff;
+            overflow: hidden;
+            
+            &::before {
+                content: '';
+                position: absolute;
+                top: -30px;
+                right: 20px;
+                width: 90px;
+                height: 90px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.1);
+            }
+            
+            &_avatar {
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.2);
+                border: 3px solid rgba(255, 255, 255, 0.4);
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+                flex-shrink: 0;
+                position: relative;
+                z-index: 1;
+                
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+                span {
+                    font-size: 1.25rem;
+                    font-weight: 700;
+                    color: #fff;
+                    text-transform: uppercase;
+                }
+            }
+            
+            &_info {
+                flex: 1;
+                min-width: 0;
+                position: relative;
+                z-index: 1;
+                
+                &_name {
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    color: #fff;
+                    margin-bottom: 3px;
+                }
+                &_email {
+                    font-size: 0.825rem;
+                    color: rgba(255, 255, 255, 0.85);
+                }
+            }
+            
+            &_close {
+                position: absolute;
+                top: 1.125rem;
+                right: 1rem;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.15);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                z-index: 10;
+                
+                svg {
+                    width: 14px;
+                    height: 14px;
+                    color: rgba(255, 255, 255, 0.9);
+                }
+            }
+        }
+        
+        &_action {
+            padding: 0.875rem 1rem;
+            background: rgb(var(--colorBackgroundLv1));
+        }
+        
+        &_actionBtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            width: 100%;
+            padding: 0.9375rem 1.25rem;
+            background: linear-gradient(135deg, rgb(var(--colorLv1)) 0%, rgb(var(--colorLv2)) 100%);
+            color: #fff;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(var(--colorLv1), 0.25);
+            
+            svg {
+                width: 20px;
+                height: 20px;
+                color: #fff;
+            }
+        }
+        
+        &_divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 5%, rgba(var(--colorBackgroundLv3), 0.5) 50%, transparent 95%);
+            margin: 0 1rem;
+        }
+        
+        &_menu {
+            padding: 0.375rem 0.5rem;
+        }
+        
+        &_item {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.8125rem 0.75rem;
+            border-radius: 12px;
+            color: rgb(var(--colorText));
+            font-size: 0.9375rem;
+            font-weight: 500;
+            text-decoration: none;
+            position: relative;
+            
+            &:active {
+                background: rgba(var(--colorLv1), 0.08);
+            }
+            
+            &_icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                background: rgba(var(--colorBackgroundLv3), 0.35);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                svg {
+                    width: 18px;
+                    height: 18px;
+                    color: rgb(var(--colorIcon));
+                }
+            }
+            
+            &_content {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem;
+                min-width: 0;
+            }
+            
+            &_text {
+                flex: 1;
+            }
+            
+            &_badge {
+                font-size: 0.7rem;
+                font-weight: 600;
+                padding: 0.25rem 0.6rem;
+                background: rgba(var(--colorSuccess), 0.12);
+                color: rgb(var(--colorSuccess));
+                border-radius: 50px;
+            }
+            
+            &_indicator {
+                width: 8px;
+                height: 8px;
+                background: rgb(var(--colorLv1));
+                border-radius: 50%;
+            }
+            
+            &_arrow {
+                width: 16px;
+                height: 16px;
+                color: rgba(var(--colorIcon), 0.4);
+            }
+            
+            &--active {
+                background: rgba(var(--colorLv1), 0.1);
+                color: rgb(var(--colorLv1));
+                
+                .loginBoxMobile_modal_item_icon {
+                    background: rgba(var(--colorLv1), 0.15);
+                    svg {
+                        color: rgb(var(--colorLv1));
+                    }
+                }
+            }
+            
+            &--danger {
+                color: #dc2626;
+                .loginBoxMobile_modal_item_icon {
+                    background: rgba(239, 68, 68, 0.1);
+                    svg {
+                        color: #dc2626;
+                    }
+                }
+            }
+            
+            &--highlight {
+                .loginBoxMobile_modal_item_icon--highlight {
+                    background: rgba(var(--colorSLv1), 0.15);
+                    svg {
+                        color: rgb(var(--colorSLv1));
+                    }
+                }
+            }
+            
+            &_tag {
+                font-size: 0.625rem;
+                font-weight: 700;
+                padding: 0.15rem 0.4rem;
+                background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+                color: white;
+                border-radius: 4px;
+                text-transform: uppercase;
+            }
+        }
+        
+        &_section {
+            padding: 0.25rem 0.375rem;
+            
+            &_title {
+                font-size: 0.6875rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.75px;
+                color: rgb(var(--colorDesc));
+                padding: 0.625rem 0.75rem 0.375rem;
+                margin: 0;
+            }
+        }
+    }
+}
+
+
+

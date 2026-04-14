@@ -1,0 +1,173 @@
+// ============================================================
+// BREADCRUMB — Premium Navigation Trail
+// Đồng bộ hệ thống thiết kế hirachgia.dev (hr-*)
+// ============================================================
+
+.breadcrumbBox {
+    background: var(--hr-gray-50, #f9fafb);
+    border-bottom: 1px solid var(--hr-gray-200, #e5e7eb);
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        padding: 0.875rem 0;
+        font-size: 0.8125rem;
+        font-family: var(--hr-font, 'Inter', sans-serif);
+        color: var(--hr-gray-500, #6b7280);
+        overflow: hidden;
+        white-space: nowrap;
+
+        // Allow horizontal scroll on very narrow screens
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar { display: none; }
+    }
+
+    // === HOME LINK ===
+    &_home {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--hr-gray-500, #6b7280) !important;
+        font-weight: 500;
+        flex-shrink: 0;
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+
+        svg.breadcrumbBox_homeIcon {
+            width: 14px;
+            height: 14px;
+            color: var(--hr-gray-400, #9ca3af);
+            transition: color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            color: var(--hr-primary, #0c5ecf) !important;
+            background: var(--hr-primary-light, #e8f0fe);
+
+            svg.breadcrumbBox_homeIcon {
+                color: var(--hr-primary, #0c5ecf);
+            }
+        }
+
+        // Legacy support: nếu dùng marginLeftForLogo
+        &.marginLeftForLogo {
+            margin-left: 90px;
+            @media(max-width: 1199px) { margin-left: 80px; }
+            @media(max-width: 991px) { margin-left: 70px; }
+            @media(max-width: 768px) { margin-left: 0; }
+        }
+    }
+
+    // === SEPARATOR (chevron arrow) ===
+    &_separator {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        color: var(--hr-gray-300, #d1d5db);
+
+        svg {
+            width: 10px;
+            height: 10px;
+        }
+    }
+
+    // === INTERMEDIATE LINKS ===
+    &_link {
+        display: inline-flex;
+        align-items: center;
+        color: var(--hr-gray-500, #6b7280) !important;
+        font-weight: 500;
+        flex-shrink: 0;
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &:hover {
+            color: var(--hr-primary, #0c5ecf) !important;
+            background: var(--hr-primary-light, #e8f0fe);
+        }
+    }
+
+    // === CURRENT PAGE (last item) ===
+    &_current {
+        display: inline-flex;
+        align-items: center;
+        color: var(--hr-dark, #111827);
+        font-weight: 600;
+        flex-shrink: 1;
+        min-width: 0;
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+        max-width: 280px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    // === RESPONSIVE ===
+    @media (max-width: 768px) {
+        &__inner {
+            padding: 0.75rem 0;
+            font-size: 0.75rem;
+        }
+
+        &_home {
+            gap: 0.3rem;
+            padding: 0.2rem 0.35rem;
+
+            svg.breadcrumbBox_homeIcon {
+                width: 12px;
+                height: 12px;
+            }
+        }
+
+        &_separator {
+            width: 20px;
+            height: 20px;
+
+            svg {
+                width: 8px;
+                height: 8px;
+            }
+        }
+
+        &_link {
+            max-width: 160px;
+            padding: 0.2rem 0.35rem;
+        }
+
+        &_current {
+            max-width: 200px;
+            padding: 0.2rem 0.35rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        &_link {
+            max-width: 120px;
+        }
+
+        &_current {
+            max-width: 160px;
+        }
+    }
+}
+
+// ✅ Xoay icon nếu giao diện RTL
+[dir="rtl"] .breadcrumbBox {
+    .breadcrumbBox_separator svg {
+        transform: rotate(180deg);
+    }
+}

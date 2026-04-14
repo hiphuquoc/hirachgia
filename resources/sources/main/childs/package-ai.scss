@@ -1,0 +1,197 @@
+.htkd-pricing-packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.htkd-pricing-package-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 0 7px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.htkd-pricing-package-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 7px rgba(var(--colorLv1), 0.25);
+}
+
+.htkd-pricing-package-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.htkd-package-starter::before { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.htkd-package-growth::before { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.htkd-package-enterprise::before { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+.htkd-package-card-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.htkd-package-name-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0;
+}
+
+.htkd-package-subtitle-desc {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.htkd-package-price-display {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #e74c3c;
+    margin-bottom: 5px;
+}
+
+.htkd-package-duration-info {
+    color: #7f8c8d;
+    font-size: 1rem;
+}
+
+.htkd-package-features-section {
+    margin: 1.5rem 0;
+}
+
+.htkd-package-features-section h4 {
+    color: #2c3e50;
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+}
+
+.htkd-package-feature-list {
+    list-style: none;
+    margin: 0 !important;
+}
+
+.htkd-package-feature-list li {
+    padding: 8px 0 8px 1.5rem;
+    color: #555;
+    position: relative;
+    margin-bottom: 0 !important;
+}
+
+.htkd-package-feature-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.htkd-package-target-audience {
+    background: rgb(var(--colorBackgroundLv2));
+    padding: 1rem;
+    border-radius: 15px;
+}
+
+.htkd-package-target-audience strong {
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.htkd-additional-services-wrapper {
+    margin-top: 2rem;
+}
+
+.htkd-additional-services-wrapper h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.htkd-additional-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem auto;
+}
+
+.htkd-additional-service-item {
+    background: rgb(var(--colorBackgroundLv2));
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    border-left: 4px solid #3498db;
+}
+
+.htkd-additional-service-item h4 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.htkd-service-price-tag {
+    color: #e74c3c;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.htkd-popular-package-badge {
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    padding: 8px 40px;
+    transform: rotate(45deg);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .htkd-pricing-header-section h2 { font-size: 2rem; }
+    .htkd-pricing-packages-grid { 
+        grid-template-columns: 1fr; 
+        gap: 1rem;
+    }
+    
+    .htkd-pricing-package-card {
+        padding: 1rem;
+    }
+    .htkd-package-subtitle-desc {
+        margin-bottom: 0;
+    }
+    .htkd-package-price-display {
+        margin-bottom: 0;
+    }
+    .htkd-package-card-header {
+        margin-bottom: 1rem;
+    }
+    .htkd-package-features-section {
+        margin: 1rem 0;
+    }
+    .htkd-additional-services-wrapper {
+        margin-top: 1.5rem;
+    }
+    .htkd-additional-services-wrapper h3 {
+        margin-bottom: 1rem;
+    }
+    .htkd-additional-services-grid {
+        gap: 1rem;
+        margin: 1rem auto;
+    }
+    .htkd-additional-service-item {
+        padding: 0.75rem 1rem;
+    }
+    .htkd-package-feature-list li {
+        padding: 5px 0 5px 1.5rem;
+    }
+}

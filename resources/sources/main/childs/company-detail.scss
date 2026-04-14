@@ -1,0 +1,642 @@
+.companyDetail {
+    margin-top: 0.25rem; // thêm do hiệu ứng màu box
+    .companyDetailHeader {
+        width: 100%;
+        height: auto;
+        display: flex;
+        border-radius: var(--radiusNormal);
+        border: 1px solid rgba(var(--colorBackgroundLv3), 0.75);
+        box-shadow: 0 7.5px 15px rgba(var(--colorBackgroundLv2));
+        overflow: hidden;
+        .vipCompany & {
+            min-height: 660px;
+        }
+        &-boxContent {
+            width: 100%;
+            background: var(--colorGradientGray);
+            border-radius: var(--radiusNormal);
+            box-shadow: 0 -2px 12px rgb(0, 0, 0, 0.25);
+            color: white;
+            padding: 2rem;
+            position: relative;
+            text-align: center;
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            .vipCompany & {
+                padding-top: calc(2rem + 25px);
+                border-radius: 50% 50% var(--radiusNormal) var(--radiusNormal);
+                background: linear-gradient(
+                    135deg,
+                    rgba(139, 92, 246, 0.75) 0%,
+                    rgba(59, 130, 246, 0.95) 50%,
+                    rgba(6, 182, 212, 0.75) 100% 
+                )
+            }
+            &:before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(255, 255, 255, 0.1) 100%);
+                animation: websitePricingShimmer 3s infinite;
+            }
+            h1 {
+                font-size: 2.25rem;
+                line-height: 1.5;
+                font-weight: 800;
+                position: relative;
+                z-index: 1;
+                color: white;
+                text-align: center;
+                max-width: 800px;
+                margin-bottom: 0;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            &-subtitle {
+                font-size: 1.2rem;
+                opacity: 0.9;
+                position: relative;
+                z-index: 1;
+                margin-bottom: 0;
+            }
+            &-premium-badge {
+                position: absolute;
+                top: 0.5rem;
+                right: 1.5rem;
+                color: #000;
+                padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+                border-radius: 1.25rem;
+                font-weight: bold;
+                font-size: 0.9rem;
+                z-index: 2;
+                display: none;
+                @include badgeMain;
+                .vipCompany & {
+                    display: flex;
+                }
+            }
+            &-logo {
+                width: 75px;
+                height: 75px;
+                padding: 5px;
+                border-radius: 50%;
+                background: white;
+                box-shadow: 0 -2px 12px rgb(0, 0, 0, 0.25);
+                position: absolute;
+                overflow: hidden;
+                top: -37.5px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        // Animations
+        @keyframes websitePricingShimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    }
+    .companyDetailContent {
+        margin: 1.5rem 0;
+        .companyDetail-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            .companyDetail-info-card {
+                background: white;
+                padding: 1.5rem;
+                border-radius: var(--radiusNormal);
+                border: 1px solid rgba(var(--colorBackgroundLv3), 0.75);
+                box-shadow: 0 7.5px 15px rgba(var(--colorBackgroundLv2));
+                transition: all 0.3s ease;
+                h3 {
+                    color: rgb(var(--colorTitle));
+                    font-size: 1.25rem;
+                    margin-bottom: 1rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    text-transform: capitalize;
+                    svg {
+                        width: 25px;
+                        height: 25px;
+                        color: rgb(var(--colorIcon));
+                    }
+                }
+                .companyDetail-info-item {
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 0.75rem;
+                    padding: 8px 0;
+
+                    .taxCode-highlight {
+                        color: white;
+                        padding: 0.25rem 1rem;
+                        border-radius: var(--radiusSmall);
+                        font-weight: 700;
+                        font-size: 1.25rem;
+                        flex: unset !important;
+                        background: var(--colorGradientGray);
+                        .vipCompany & {
+                            background: var(--colorGradientMain);
+                        }
+                    }
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                    .companyDetail-info-value, .companyDetail-info-invoice {
+                        flex: 1;
+                        line-height: 1.5;
+                    }
+                    .companyDetail-info-label {
+                        font-weight: 600;
+                        color: rgb(var(--colorDesc));
+                        min-width: 110px;
+                        margin-right: 15px;
+                    }
+                    .companyDetail-info-invoice {
+                        font-size: 1rem;
+                        font-weight: 500;
+                        padding: 0.625rem 2rem 0.625rem 1rem;
+                        background: #fff9ed;
+                        border-radius: var(--radiusSmall);
+                        border: 2px dashed rgba(var(--colorLv2), 0.35);
+                        position: relative;
+                        color: rgb(var(--colorLv1));
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        &:hover {
+                            background: #fff5d5;
+                            border: 2px dashed rgba(var(--colorLv2), 0.5);
+                        }
+                        &:after {
+                            content: '';
+                            position: absolute;
+                            right: 0.5rem;
+                            top: 0.625rem;
+                            width: 20px;
+                            height: 20px;
+                            background-color: rgb(var(--colorIcon));
+                            mask: var(--icon_copy) no-repeat center;
+                            mask-size: contain;
+                            -webkit-mask: var(--icon_copy) no-repeat center;
+                            -webkit-mask-size: contain;
+                        }
+                    }
+                    
+                    // Phone/Email Reveal
+                    .companyPhoneReveal,
+                    .companyEmailReveal {
+                        display: inline-flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 0.25rem;
+                        text-decoration: none;
+                        color: inherit;
+                        transition: all 0.3s ease;
+                        
+                        &:hover {
+                            color: rgb(var(--colorMain));
+                        }
+                        
+                        &_text {
+                            transition: opacity 0.3s ease;
+                        }
+                        
+                        &_hint {
+                            font-size: 0.75rem;
+                            color: rgb(var(--colorDesc));
+                            font-weight: 400;
+                            font-style: italic;
+                            opacity: 0.8;
+                        }
+                        
+                        &.revealed {
+                            .companyPhoneReveal_hint,
+                            .companyEmailReveal_hint {
+                                display: none;
+                            }
+                        }
+                    }
+                    
+                    .companyLinkClick {
+                        color: rgb(var(--colorMain));
+                        text-decoration: none;
+                        transition: all 0.3s ease;
+                        
+                        &:hover {
+                            text-decoration: underline;
+                            color: rgb(var(--colorMainDark));
+                        }
+                    }
+                }
+                &-qrcode {
+                    width: 185px;
+                    height: 185px;
+                    margin-top: 1rem;
+                    margin-bottom: 1rem;
+                    padding: 0.5rem;
+                    background: white;
+                    border: 1px solid rgb(var(--colorBackgroundLv3));
+                    box-shadow: 0 2px 12px rgb(var(--colorBackgroundLv2));
+                    border-radius: var(--radiusNormal);
+                    cursor: pointer;
+                    transition: transform 0.3s ease;
+                    &:hover {
+                        transform: scale(1.05);
+                    }
+                }
+
+                .qrcode-instruction {
+                    font-size: 0.95rem;
+                    color: rgb(var(--colorDesc));
+                    text-align: left;
+                    animation: blinkText 1.5s infinite;
+                }
+
+                @keyframes blinkText {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0.4; }
+                }
+            }
+        }
+
+        .companyDetail-business-activities {
+            padding: 1.5rem;
+            border-radius: var(--radiusNormal);
+            border: 1px solid rgba(var(--colorBackgroundLv3), 0.75);
+            box-shadow: 0 7.5px 15px rgba(var(--colorBackgroundLv2));
+            h3 {
+                color: rgb(var(--colorTitle));
+                font-size: 1.25rem;
+                margin-bottom: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-transform: capitalize;
+                svg {
+                    width: 25px;
+                    height: 25px;
+                    color: rgb(var(--colorIcon));
+                }
+            }
+            .companyDetail-activities-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1rem;
+                .companyDetail-activity-item {
+                    background: rgb(var(--colorBackgroundLv2));
+                    border-radius: var(--radiusNormal);
+                    border: 1px solid rgba(var(--colorBackgroundLv3), 0.75);
+                    box-shadow: 0 7.5px 15px rgba(var(--colorBackgroundLv2));
+                    padding: 12px 15px;
+                    font-size: 0.95rem;
+                    color: rgb(var(--colorText));
+                    transition: all 0.3s ease;
+                    
+                    &.main {
+                        color: white;
+                        border-left: none;
+                        background: var(--colorGradientGray);
+                        .vipCompany & {
+                            background: var(--colorGradientMain);
+                        }
+                    }
+                }
+            }
+        }
+
+        .companyDetail-custom {
+            // background: white;
+            // padding: 1.5rem;
+            // border-radius: var(--radiusNormal);
+            // border: 1px solid rgba(var(--colorBackgroundLv3), 0.75);
+            // box-shadow: 0 7.5px 15px rgba(var(--colorBackgroundLv2));
+            transition: all 0.3s ease;
+            margin: 1.5rem auto;
+            h3 {
+                color: rgb(var(--colorTitle));
+                font-size: 1.25rem;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                text-transform: capitalize;
+                svg {
+                    width: 25px;
+                    height: 25px;
+                    color: rgb(var(--colorIcon));
+                }
+            }
+            &-boxContent {
+
+            }
+        }
+    }
+}
+
+.activity-code {
+    font-weight: 700;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    .main & {
+        color: white !important;
+    }
+}
+
+.companyDetail-contact {
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 1.5rem;
+    h3 {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+    p {
+        line-height: 1.6;
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+}
+
+.companyDetail-footer {
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    background: var(--colorGradientGray);
+    border-radius: var(--radiusNormal);
+    border: 1px solid rgba(var(--colorBackgroundLv3), 0.75);
+    box-shadow: 0 7.5px 15px rgba(var(--colorBackgroundLv2));
+    .vipCompany & {
+        background: var(--colorGradientMain);
+    }
+    &-updated {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    &-button {
+        display: flex;
+        gap: 1rem;
+        .button-report, .button-update {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            &:hover {
+                transform: translateY(-2px);
+            }
+        }
+        .button-report {
+            background: linear-gradient(45deg, rgb(var(--colorBackgroundLv2)), rgb(var(--colorBackgroundLv3)));
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.25);
+        }
+        .button-update {
+            background: rgb(var(--colorLv1));
+            @include badgeMain;
+        }
+    }
+}
+
+.copied-tooltip {
+    position: absolute;
+    z-index: 9999;
+    background: rgb(var(--colorLv1));
+    color: white;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    border-radius: var(--radiusSmall);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    animation: fadeInUp 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 1199px){
+    .companyDetail {
+        .companyDetailHeader {
+            // padding: 1.75rem;
+            .vipCompany & {
+                min-height: 560px;
+            }
+            &-boxContent {
+                gap: 0.75rem;
+                padding: 1.75rem;
+                .vipCompany & {
+                    padding-top: calc(1.75rem + 25px) !important;
+                }
+                h1 {
+                    font-size: 2rem;
+                    max-width: 700px;
+                    margin-bottom: 0.25rem;
+                }
+                &-subtitle {
+                    font-size: 1.175rem;
+                }
+                &-logo {
+                    width: 70px;
+                    height: 70px;
+                    padding: 4px;
+                }
+            }
+        }
+    }
+}
+
+@media(max-width: 990px){
+    .companyDetail {
+        .companyDetailHeader {
+            .vipCompany & {
+                min-height: 500px;
+            }
+            &-boxContent {
+                gap: 0.5rem;
+                padding: 1.5rem;
+                .vipCompany & {
+                    padding-top: calc(1.5rem + 25px) !important;
+                    border-radius: 35% 35% var(--radiusNormal) var(--radiusNormal) !important;
+                }
+                h1 {
+                    font-size: 1.75rem;
+                    max-width: 600px;
+                }
+                &-subtitle {
+                    font-size: 1.15rem;
+                }
+                &-premium-badge {
+                    top: -10px;
+                    right: 1.25rem;
+                }
+                &-logo {
+                    width: 65px;
+                    height: 65px;
+                    padding: 3px;
+                }
+            }
+        }
+        .companyDetailContent {
+            margin: 1.25rem 0;
+            .companyDetail-info-grid {
+                margin-bottom: 1.25rem;
+                gap: 1.25rem;
+                .companyDetail-info-card {
+                    padding: 1.25rem;
+                    h3 {
+                        font-size: 1.2rem;
+                        margin-bottom: 0.75rem;
+                        svg {
+                            width: 22.5px;
+                            height: 22.5px;
+                        }
+                    }
+                    .companyDetail-info-item {
+                        margin-bottom: 0.5rem;
+                    }
+                }
+            }
+            .companyDetail-business-activities {
+                padding: 1.25rem;
+                h3 {
+                    margin-bottom: 1.25rem;
+                    svg {
+                        width: 22.5px;
+                        height: 22.5px;
+                    }
+                }
+            }
+        }
+    }
+    .companyDetail-contact {
+        margin-top: 1.25rem;
+    }
+    .companyDetail-footer {
+        padding: 1.25rem;
+    }
+}
+
+@media(max-width: 768px){
+    .companyDetail {
+        .companyDetailHeader {
+            .vipCompany & {
+                min-height: 560px;
+            }
+            &-boxContent {
+                gap: 0.25rem;
+                padding: 1.25rem;
+                .vipCompany & {
+                    padding-top: calc(1.25rem + 20px) !important;
+                    border-radius: 50px 50px var(--radiusNormal) var(--radiusNormal) !important;
+                }
+                h1 {
+                    font-size: 1.5rem;
+                    margin-bottom: 0.325rem;
+                }
+                &-subtitle {
+                    font-size: 1.125rem;
+                }
+                &-premium-badge {
+                    top: -20px;
+                    right: 1rem;
+                }
+                &-logo {
+                    width: 50px;
+                    height: 50px;
+                    padding: 2px;
+                    left: 1rem;
+                    transform: none;
+                    top: -30px;
+                }
+            }
+        }
+        .companyDetailContent {
+            margin: 1rem 0;
+            .companyDetail-info-grid {
+                margin-bottom: 1rem;
+                gap: 1rem;
+                grid-template-columns: 1fr;
+                .companyDetail-info-card {
+                    padding: 1rem;
+                    box-shadow: 0 2px 12px rgb(var(--colorBackgroundLv2));
+                    h3 {
+                        font-size: 1.15rem;
+                        margin-bottom: 0.625rem;
+                        svg {
+                            width: 20px;
+                            height: 20px;
+                        }
+                    }
+                    .companyDetail-info-item {
+                        margin-bottom: 0.325rem;
+                        .companyDetail-info-label {
+                            min-width: 90px;
+                        }
+                    }
+                }
+            }
+            .companyDetail-business-activities {
+                padding: 1rem;
+                h3 {
+                    margin-bottom: 1rem;
+                    svg {
+                        width: 22.5px;
+                        height: 22.5px;
+                    }
+                }
+                .companyDetail-activities-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        }
+    }
+    .companyDetail-contact {
+        margin-top: 1rem;
+    }
+    .companyDetail-footer {
+        padding: 1rem;
+        .companyDetail-footer-button {
+            gap: 0.75rem;
+        }
+    }
+}
+
+
+

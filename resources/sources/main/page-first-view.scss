@@ -1,0 +1,254 @@
+/* Home ===== màn hình đầu tiên */
+@import 'childs/default.scss';
+@import 'childs/base.scss';
+@import 'childs/header-top.scss';
+@import 'childs/layout.scss';
+@import 'childs/breadcrumb.scss';
+@import 'childs/toccontent.scss';
+@import 'childs/about-us.scss';
+// /* Home ===== kém quan trọng (nhưng ít nên đưa vào đây luôn) */
+// @import 'childs/loading.scss';
+@import 'childs/image-box.scss';
+@import 'childs/why-choose.scss';
+@import 'childs/footer.scss';
+@import 'childs/right.scss';
+@import 'childs/login.scss';
+@import 'childs/modal.scss';
+
+table {
+    @include tableDefault;
+}
+
+.layoutPageReport {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    
+    &_description {
+        padding: 1.25rem 1.5rem;
+        background: rgba(var(--colorHighLight), 0.25);
+        font-size: 0.95rem;
+        border-radius: var(--radiusNormal);
+        @include boxShadowBox;
+        &:hover {
+          transform: none;
+          border: 1px solid rgba(var(--colorBackgroundLv3), 0.75);
+          box-shadow: 0 7.5px 15px rgba(var(--colorBackgroundLv2));
+        }
+        > * {
+            &:last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+        .callToAction {
+            display: inline-block;
+            gap: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            background: rgb(var(--colorRed));
+            color: rgb(var(--colorHighLight));
+            border-radius: var(--radiusNormal);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            line-height: 2;
+            &:hover {
+                color: white;
+                background: rgb(var(--colorLv1));
+            }
+            svg {
+                width: 1rem;
+                height: 1rem;
+                vertical-align: middle;
+                margin-right: 0.25rem;
+                margin-bottom: 5px;
+            }
+        }
+    }
+    &_box {
+
+    }
+    @media(max-width: 1199px){
+        &_description {
+            padding: 1rem 1.25rem;
+        }
+    }
+    @media(max-width: 768px){
+        &_description {
+            padding: 0.75rem 1rem;
+        }
+    }
+}
+
+.pageListBox {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    &_item {
+        display: flex;
+        color: rgb(var(--colorTitle));
+        font-weight: 500;
+        &.active, &:hover {
+            color: rgb(var(--colorLv1));
+        }
+    }
+}
+
+.contacBoxInBottom {
+  background: linear-gradient(135deg, #f0f4ff, #ffffff);
+  padding: 1.25rem 1.5rem 1.5rem;
+  text-align: center;
+  max-width: 700px;
+  margin: 1rem auto 0 auto; /* thêm tí margin-top vì đứng trên câu hỏi liên quan -> hiệu ứng */
+  transition: all 0.3s ease;
+  border-radius: var(--radiusNormal);
+  border: 1px solid rgba(var(--colorBackgroundLv3), 0.75);
+  box-shadow: 0 0 7px rgb(var(--colorBackgroundLv2));
+  &:hover {
+      border: 1px solid rgb(var(--colorBackgroundLv3));
+      box-shadow: 0 2px 12px rgba(var(--colorLv1), 0.25);
+      transform: translateY(-2px);
+  }
+
+  &_title {
+    h2 {
+      font-weight: 700;
+      color: rgb(var(--colorTitle));
+      position: relative;
+    }
+  }
+
+  &_box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--colorDesc);
+
+    div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:first-child {
+        font-weight: 500;
+        color: rgb(var(--colorLv1));
+        margin-bottom: 0.25rem;
+      }
+
+      &:nth-child(n+2) {
+        background: #e8edfb;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radiusNormal);
+        font-weight: 500;
+        transition: background 0.3s;
+
+        &:hover {
+          background: #ced5e9;
+        }
+      }
+    }
+    a {
+        display: flex;
+        margin: 0 0.5rem;
+        font-size: 1.05rem;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  @media (max-width: 990px) {
+    padding: 0.75rem 1rem 1rem;
+    margin: 0.75rem auto 0.25rem auto;
+    &_box {
+        gap: 0.75rem;
+    }
+  }
+}
+
+.faqBox {
+  transition: all 0.3s ease;
+
+  &_title {
+    @include titleDefault;
+  }
+
+  &_box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    &_item {
+      background: #e8edfb;
+      padding: 0.75rem 1rem 1rem;
+      border-radius: var(--radiusNormal);
+      font-weight: 500;
+      transition: background 0.3s;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      &:hover {
+        background: #ced5e9;
+      }
+
+      &_question {
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: rgb(var(--colorLv2));
+        // color: #0d47a1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        &::after {
+          content: "-";
+          font-size: 22px;
+          color: rgb(var(--colorIcon));
+          transition: transform 0.3s;
+        }
+      }
+
+      &_answer {
+        font-size: 0.95rem;
+        color: rgb(var(--colorText));
+      }
+
+      &.hide {
+        .faqBox_box_item_answer {
+          display: none;
+        }
+
+        .faqBox_box_item_question::after {
+          content: "+";
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 990px) {
+    &_box {
+      gap: 0.75rem;
+      &_item {
+        gap: 0.25rem;
+      }
+    }
+  }
+}
+
+@import 'childs/package-website-administration.scss'; // package trong bài "Quản trị hệ thống website"
+@import 'childs/package-crm.scss'; // package trong bài "Xây dựng hệ thống CRM & ERP"
+@import 'childs/package-ai.scss'; // package trong bài "tích hợp AI & tự động hóa"
+@import 'childs/package-design-website.scss'; // package trong bài "Thiết kế website"
+@import 'childs/package-design-app.scss'; // package trong bài "Thiết kế App"
+@import 'childs/package-data-analytics.scss'; // package trong bài "Hạ tầng dữ liệu & dashboard"
+@import 'childs/package-event.scss'; // package trong bài "Tổ chức sự kiện & hội thảo"
+@import 'childs/package-product-new.scss'; // package trong bài "Triển khai sản phẩm mới"
+@import 'childs/package-legal-advice.scss'; // package trong bài "Tư vấn pháp lý toàn diện"
+@import 'childs/package-project-evaluation.scss'; // package trong bài "Phân tích khả thi dự án"
+@import 'childs/step-by-step.scss';
+@import 'childs/custom-new.scss';

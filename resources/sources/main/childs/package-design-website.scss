@@ -1,0 +1,420 @@
+// ========================================
+// WEBSITE PRICING SCSS STRUCTURE
+// ========================================
+
+// Website Pricing Variables
+$pricing-primary-color: #0174BE;
+$pricing-secondary-color: #0C356A;
+$pricing-success-color: #28a745;
+$pricing-text-color: #333;
+$pricing-text-light: #666;
+$pricing-text-lighter: #f0f0f0;
+$pricing-border-color: #e9ecef;
+$pricing-white: #fff;
+$pricing-hover-bg: #f8f9ff;
+
+// Pricing Font Sizes (converted to rem, 16px = 1rem, rounded to 0.25rem increments)
+$pricing-font-xs: 0.75rem;    // 12px
+$pricing-font-sm: 0.875rem;   // 14px  
+$pricing-font-base: 1rem;     // 16px
+$pricing-font-lg: 1.125rem;   // 18px
+$pricing-font-xl: 1.25rem;    // 20px
+$pricing-font-2xl: 1.375rem;  // 22px
+$pricing-font-3xl: 1.5rem;    // 24px
+$pricing-font-4xl: 1.75rem;   // 28px
+$pricing-font-5xl: 2rem;      // 32px
+
+// Pricing Spacing
+$pricing-spacing-xs: 0.5rem;   // 8px
+$pricing-spacing-sm: 0.75rem;  // 12px
+$pricing-spacing-base: 1rem;   // 16px
+$pricing-spacing-lg: 1.25rem;  // 20px
+$pricing-spacing-xl: 1.5rem;   // 24px
+$pricing-spacing-2xl: 1.875rem; // 30px
+$pricing-spacing-3xl: 2.5rem;  // 40px
+
+// Pricing Border Radius
+$pricing-border-radius-sm: 0.5rem;   // 8px
+$pricing-border-radius-base: 0.75rem; // 12px
+$pricing-border-radius-lg: 1rem;     // 16px
+$pricing-border-radius-xl: 1.25rem;  // 20px
+
+// Pricing Gradients
+$pricing-premium-gradient: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 50%, #06B6D4 100%);
+$pricing-standard-gradient: linear-gradient(135deg, $pricing-secondary-color 0%, $pricing-primary-color 100%);
+$pricing-tech-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+$pricing-ai-gradient: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+$pricing-gold-gradient: linear-gradient(45deg, #FFD700, #FFA500);
+
+// Animations
+@keyframes websitePricingShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes websitePricingPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+// Main Website Pricing Container
+.website-pricing {
+
+    // Banner Styles
+    &-premium-banner {
+        background: $pricing-premium-gradient;
+        color: $pricing-white;
+        padding: $pricing-spacing-xl;
+        border-radius: $pricing-border-radius-base;
+        margin-bottom: $pricing-spacing-base;
+        position: relative;
+        overflow: hidden;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+            animation: websitePricingShimmer 3s infinite;
+        }
+        
+        &-title {
+            color: $pricing-white;
+            margin: 0 0 $pricing-spacing-base 0;
+            font-size: $pricing-font-4xl;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            
+            @media (max-width: 768px) {
+                font-size: $pricing-font-3xl;
+            }
+        }
+        
+        &-description {
+            color: $pricing-text-lighter;
+            margin: 0;
+            font-size: $pricing-font-lg;
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    &-premium-badge {
+        position: absolute;
+        top: -0.625rem; // -10px
+        right: $pricing-spacing-lg;
+        background: $pricing-gold-gradient;
+        color: #000;
+        padding: $pricing-spacing-xs $pricing-spacing-lg;
+        border-radius: $pricing-spacing-lg;
+        font-weight: bold;
+        font-size: $pricing-font-sm;
+        box-shadow: 0 0.25rem 0.5rem rgba(255, 215, 0, 0.4);
+        z-index: 2;
+    }
+
+    &-standard-banner {
+        background: $pricing-standard-gradient;
+        color: $pricing-white;
+        padding: $pricing-spacing-xl;
+        border-radius: $pricing-border-radius-base;
+        margin-bottom: $pricing-spacing-base;
+        
+        &-title {
+            color: $pricing-white;
+            margin: 0 0 $pricing-spacing-base 0;
+            font-size: $pricing-font-3xl;
+        }
+        
+        &-description {
+            color: $pricing-text-lighter;
+            margin: 0;
+            font-size: $pricing-font-base;
+        }
+    }
+
+    &-features-table {
+        margin-bottom: 0.25rem;
+    }
+
+    &-table-header {
+        background: $pricing-standard-gradient;
+        color: $pricing-white;
+    }
+
+    &-table-cell {
+        padding: $pricing-spacing-base;
+        border-bottom: 1px solid $pricing-border-color;
+        vertical-align: top;
+    }
+
+    &-table-row {
+        &:hover {
+            background-color: $pricing-hover-bg;
+            transition: background-color 0.3s ease;
+        }
+    }
+
+    // Info Box Styles
+    &-info-box, &-green-info-box {
+        background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+        padding: 0.5rem $pricing-spacing-lg;
+        border-radius: $pricing-border-radius-base;
+        margin: $pricing-spacing-xl 0;
+        border-left: 0.375rem solid $pricing-success-color; // 6px
+        
+        &-text {
+            margin: $pricing-spacing-sm 0;
+            font-weight: 500;
+        }
+    }
+
+    // Feature Grid
+    &-feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(21.875rem, 1fr)); // 350px
+        gap: $pricing-spacing-xl;
+        margin: $pricing-spacing-xl 0;
+        
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &-feature-card {
+        background: linear-gradient(135deg, $pricing-white 0%, #f8f9ff 100%);
+        border: 2px solid $pricing-border-color;
+        border-radius: $pricing-border-radius-lg;
+        padding: $pricing-spacing-xl;
+        box-shadow: 0 0.3125rem 1.25rem rgba(0,0,0,0.08); // 0 5px 20px
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 0.25rem; // 4px
+            background: linear-gradient(90deg, #8B5CF6, #3B82F6, #06B6D4);
+        }
+        
+        &:hover {
+            transform: translateY(-0.3125rem); // -5px
+            box-shadow: 0 0.625rem 1.875rem rgba(0,0,0,0.15); // 0 10px 30px
+            border-color: $pricing-primary-color;
+        }
+        
+        &-title {
+            color: $pricing-primary-color;
+            margin: 0 0 $pricing-spacing-base 0;
+            font-size: $pricing-font-xl;
+            font-weight: 600;
+        }
+        
+        &-list {
+            margin: 0;
+            padding-left: $pricing-spacing-lg;
+            line-height: 1.8;
+            
+            &-item {
+                margin-bottom: $pricing-spacing-xs;
+            }
+        }
+    }
+
+    // Tech Stack
+    &-tech-stack {
+        background: $pricing-tech-gradient;
+        color: $pricing-white;
+        padding: $pricing-spacing-xl;
+        border-radius: $pricing-border-radius-base;
+        margin: $pricing-spacing-xl 0;
+        
+        &-title {
+            color: $pricing-white;
+            margin-bottom: $pricing-spacing-lg;
+            font-size: $pricing-font-2xl;
+        }
+    }
+
+    &-tech-tags-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 0.5rem; // 10px
+    }
+
+    &-tech-tag {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+        padding: $pricing-spacing-xs $pricing-spacing-base;
+        border-radius: $pricing-spacing-lg;
+        font-size: $pricing-font-sm;
+        font-weight: 500;
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    // AI Badge
+    &-ai-badge {
+        background: $pricing-ai-gradient;
+        color: $pricing-white;
+        padding: 0.25rem $pricing-spacing-sm; // 4px 12px
+        border-radius: $pricing-spacing-base;
+        font-size: $pricing-font-xs;
+        font-weight: bold;
+        margin-left: $pricing-spacing-xs;
+        animation: websitePricingPulse 2s infinite;
+    }
+
+    // Add-on Services
+    &-addon-services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr)); // 300px
+        gap: $pricing-spacing-xl;
+        margin: $pricing-spacing-xl 0;
+        
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &-addon-service-card {
+        background: $pricing-white;
+        border: 1px solid $pricing-border-color;
+        border-radius: $pricing-border-radius-base;
+        padding: $pricing-spacing-xl;
+        box-shadow: 0 0.125rem 0.625rem rgba(0,0,0,0.1); // 0 2px 10px
+    }
+
+    &-addon-service-title {
+        color: #495057;
+        margin: 0 0 $pricing-spacing-base 0;
+    }
+
+    &-addon-service-price {
+        display: inline-block;
+        margin-bottom: $pricing-spacing-base;
+        font-weight: bold;
+        padding: $pricing-spacing-xs $pricing-spacing-base;
+        border-radius: 0.375rem; // 6px
+        color: $pricing-white;
+        
+        &-blue {
+            background: #007bff;
+        }
+        
+        &-green {
+            background: $pricing-success-color;
+        }
+        
+        &-orange {
+            background: #fd7e14;
+        }
+        
+        &-purple {
+            background: #6f42c1;
+        }
+    }
+
+    &-addon-service-list {
+        margin: $pricing-spacing-base 0;
+        padding-left: $pricing-spacing-lg;
+        line-height: 1.6;
+    }
+
+    // Call to Action
+    &-cta-section {
+        background: $pricing-standard-gradient;
+        color: $pricing-white;
+        padding: $pricing-spacing-xl;
+        border-radius: $pricing-border-radius-base;
+        margin: $pricing-spacing-xl 0;
+        text-align: center;
+    }
+
+    &-cta-text {
+        font-size: $pricing-font-lg;
+        margin: 0 0 $pricing-spacing-base 0;
+        font-weight: 500;
+    }
+
+    &-cta-subtext {
+        margin: 0;
+        font-size: $pricing-font-base;
+        opacity: 0.9;
+    }
+
+    &-cta-link {
+        color: $pricing-white !important;
+        text-decoration: underline;
+    }
+
+    &-cta-text {
+        font-weight: 500;
+    }
+
+    &-cta-subtext {
+        margin: 0;
+        opacity: 0.9;
+    }
+
+    &-cta-link {
+        color: $white;
+        text-decoration: underline;
+    }
+
+    @media(max-width: 768px){
+        &-standard-banner {
+            padding: 1.25rem;
+            margin-bottom: 0.5rem;
+            &-title {
+                font-size: $pricing-font-xl;
+                margin: 0 0 0.75rem 0;
+            }
+        }
+        &-info-box, &-green-info-box {
+            margin: 1rem 0;
+            padding: 0.5rem 1rem;
+        }
+        &-premium-banner {
+            margin-bottom: 0.5rem;
+            &-title {
+                margin: 0 0 0.75rem 0;
+            }
+        }
+        &-feature-grid {
+            margin: 1rem 0;
+            gap: 1rem;
+        }
+        &-feature-card {
+            padding: 1rem;
+        }
+        &-tech-stack {
+            margin: 1rem 0;
+            padding: 1.25rem;
+            &-title {
+                font-size: 1.25rem;
+            }
+        }
+        &-addon-services-grid {
+            margin: 1rem 0;
+            gap: 1rem;
+        }
+        &-addon-service-card {
+            padding: 1.25rem;
+        }
+        &-addon-service-title {
+            margin: 0 0 0.75rem 0;
+        }
+        &-addon-service-list {
+            margin: 0.75rem 0;
+        }
+    }
+}

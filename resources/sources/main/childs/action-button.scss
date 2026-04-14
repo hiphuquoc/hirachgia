@@ -1,0 +1,731 @@
+// ============================================================================
+// ACTION BUTTON COMPONENT - Universal Button Design System
+// ============================================================================
+// 
+// This file contains the base button system used throughout the application.
+// All buttons should extend from .actionBtn and use modifiers for variants.
+//
+// Usage:
+//   @include('user.components.action-button', [
+//       'url' => route('...'),
+//       'text' => 'Button Text',
+//       'icon' => '<path d="..."/>',
+//       'variant' => 'primary',
+//       'size' => 'md',
+//       'class' => 'customClass'
+//   ])
+//
+// Context-specific overrides:
+//   - balanceCard_btn: For buttons on dark backgrounds (wallet page)
+//   - pageCta_btn: For buttons in CTA sections (light backgrounds)
+//
+// ============================================================================
+
+.actionBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    white-space: nowrap;
+    
+    // Shine effect on hover
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s ease;
+    }
+    
+    svg {
+        flex-shrink: 0;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    span {
+        position: relative;
+        z-index: 1;
+    }
+    
+    &:hover {
+        transform: translateY(-2px);
+        
+        &::before {
+            left: 100%;
+        }
+        
+        svg {
+            transform: rotate(90deg) scale(1.1);
+        }
+    }
+    
+    &:active {
+        transform: translateY(0);
+    }
+    
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    // ========================================================================
+    // SIZE VARIANTS
+    // ========================================================================
+    
+    &--sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.8125rem;
+        border-radius: var(--user-radius-sm);
+        
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+    
+    &--md {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.9375rem;
+        border-radius: var(--user-radius-md);
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            padding: 0.75rem 1.25rem;
+            font-size: 0.875rem;
+            
+            svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+    }
+    
+    &--lg {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        border-radius: var(--user-radius-md);
+        
+        svg {
+            width: 22px;
+            height: 22px;
+        }
+        
+        @media (max-width: 768px) {
+            padding: 0.875rem 1.5rem;
+            font-size: 0.9375rem;
+            
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    }
+    
+    // ========================================================================
+    // COLOR VARIANTS - Solid Buttons
+    // ========================================================================
+    
+    &--primary {
+        // Design from pageHeader/headerTop - Modern gradient with enhanced shadows
+        background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        color: #fff !important;
+        box-shadow: 0 4px 16px rgba(33, 150, 243, 0.35);
+        
+        svg {
+            color: #fff !important;
+        }
+        
+        &:hover {
+            box-shadow: 0 8px 24px rgba(33, 150, 243, 0.45);
+            background: linear-gradient(135deg, #1976D2 0%, #2196F3 100%);
+        }
+        
+        &:active {
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+        }
+        
+        &:focus-visible {
+            outline-color: rgba(33, 150, 243, 0.5);
+        }
+    }
+    
+    &--success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: #fff !important;
+        box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+        
+        svg {
+            color: #fff !important;
+        }
+        
+        &:hover {
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45);
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+        
+        &:active {
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        &:focus-visible {
+            outline-color: rgba(16, 185, 129, 0.5);
+        }
+    }
+    
+    &--warning {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: #fff !important;
+        box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+        
+        svg {
+            color: #fff !important;
+        }
+        
+        &:hover {
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+        }
+        
+        &:active {
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        
+        &:focus-visible {
+            outline-color: rgba(245, 158, 11, 0.5);
+        }
+    }
+    
+    &--danger {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: #fff !important;
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
+        
+        svg {
+            color: #fff !important;
+        }
+        
+        &:hover {
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45);
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+        }
+        
+        &:active {
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        
+        &:focus-visible {
+            outline-color: rgba(239, 68, 68, 0.5);
+        }
+    }
+    
+    &--secondary {
+        background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+        color: #fff !important;
+        box-shadow: 0 4px 16px rgba(107, 114, 128, 0.35);
+        
+        svg {
+            color: #fff !important;
+        }
+        
+        &:hover {
+            box-shadow: 0 8px 24px rgba(107, 114, 128, 0.45);
+            background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
+        }
+        
+        &:active {
+            box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+        }
+        
+        &:focus-visible {
+            outline-color: rgba(107, 114, 128, 0.5);
+        }
+    }
+    
+    // ========================================================================
+    // COLOR VARIANTS - Outline Buttons
+    // ========================================================================
+    
+    &--outline {
+        background: transparent;
+        color: #2196F3 !important;
+        border: 2px solid #2196F3;
+        box-shadow: none;
+        
+        svg {
+            color: #2196F3 !important;
+        }
+        
+        &::before {
+            background: linear-gradient(90deg, transparent, rgba(33, 150, 243, 0.1), transparent);
+        }
+        
+        &:hover {
+            background: rgba(33, 150, 243, 0.08);
+            box-shadow: 0 4px 16px rgba(33, 150, 243, 0.2);
+        }
+        
+        &:active {
+            background: rgba(33, 150, 243, 0.12);
+        }
+        
+        &:focus-visible {
+            outline-color: rgba(33, 150, 243, 0.5);
+        }
+    }
+    
+    &--outline-success {
+        background: transparent;
+        color: #10b981 !important;
+        border: 2px solid #10b981;
+        box-shadow: none;
+        
+        svg {
+            color: #10b981 !important;
+        }
+        
+        &::before {
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+        }
+        
+        &:hover {
+            background: rgba(16, 185, 129, 0.08);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+        }
+        
+        &:active {
+            background: rgba(16, 185, 129, 0.12);
+        }
+    }
+    
+    &--outline-danger {
+        background: transparent;
+        color: #ef4444 !important;
+        border: 2px solid #ef4444;
+        box-shadow: none;
+        
+        svg {
+            color: #ef4444 !important;
+        }
+        
+        &::before {
+            background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.1), transparent);
+        }
+        
+        &:hover {
+            background: rgba(239, 68, 68, 0.08);
+            box-shadow: 0 4px 16px rgba(239, 68, 68, 0.2);
+        }
+        
+        &:active {
+            background: rgba(239, 68, 68, 0.12);
+        }
+    }
+    
+    // ========================================================================
+    // SPECIAL VARIANTS
+    // ========================================================================
+    
+    &--accent {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: #fff !important;
+        box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+        
+        svg {
+            color: #fff !important;
+        }
+        
+        &:hover {
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+        }
+        
+        &:active {
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        
+        &:focus-visible {
+            outline-color: rgba(245, 158, 11, 0.5);
+        }
+    }
+    
+    &--ghost {
+        background: linear-gradient(135deg, #fff 0%, var(--user-gray-50) 100%);
+        color: var(--user-gray-700) !important;
+        border: 2px solid var(--user-gray-200);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        
+        svg {
+            color: var(--user-gray-600) !important;
+        }
+        
+        &::before {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        }
+        
+        &:hover {
+            border-color: #2196F3;
+            color: #fff !important;
+            box-shadow: 0 4px 16px rgba(33, 150, 243, 0.3);
+            
+            &::before {
+                left: 0;
+            }
+            
+            svg {
+                color: #fff !important;
+            }
+        }
+        
+        &:active {
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+        }
+    }
+    
+    // ========================================================================
+    // ICON POSITION VARIANTS
+    // ========================================================================
+    
+    &--iconRight {
+        flex-direction: row;
+        
+        svg {
+            order: 1;
+        }
+        
+        span {
+            order: 0;
+        }
+    }
+    
+    // ========================================================================
+    // ICON ANIMATION VARIANTS
+    // ========================================================================
+    
+    &--iconTranslate {
+        &:hover svg {
+            transform: translateX(4px) !important;
+        }
+    }
+    
+    &--iconScale {
+        &:hover svg {
+            transform: scale(1.2) !important;
+        }
+    }
+    
+    &--iconNone {
+        &:hover svg {
+            transform: none !important;
+        }
+    }
+    
+    // ========================================================================
+    // DISABLED STATE
+    // ========================================================================
+    
+    &--disabled,
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        pointer-events: none;
+        
+        &:hover {
+            transform: none;
+            
+            svg {
+                transform: none;
+            }
+            
+            &::before {
+                left: -100%;
+            }
+        }
+    }
+}
+
+// ============================================================================
+// CONTEXT-SPECIFIC BUTTON OVERRIDES
+// ============================================================================
+// These classes provide context-specific styling while maintaining the base
+// actionBtn functionality. Use them in combination with actionBtn variants.
+// ============================================================================
+
+// Balance Card Buttons - For dark backgrounds (wallet page)
+// Usage: class="balanceCard_btn balanceCard_btn--deposit actionBtn actionBtn--primary"
+.balanceCard_btn {
+    flex: 1;
+    min-width: 140px;
+    
+    // Primary deposit button - white on dark
+    &--deposit.actionBtn {
+        background: #fff !important;
+        color: #1565C0 !important;
+        border: none !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+        
+        svg {
+            color: #1565C0 !important;
+            stroke: #1565C0 !important;
+        }
+        
+        span {
+            color: #1565C0 !important;
+        }
+
+        &:hover {
+            background: #fff !important;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25) !important;
+            
+            svg {
+                color: #0D47A1 !important;
+                stroke: #0D47A1 !important;
+            }
+            
+            span {
+                color: #0D47A1 !important;
+            }
+        }
+    }
+    
+    // Ghost post button - transparent on dark
+    &--post.actionBtn {
+        background: rgba(255, 255, 255, 0.12) !important;
+        color: #fff !important;
+        border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+        box-shadow: none !important;
+        
+        svg {
+            color: #fff !important;
+            stroke: #fff !important;
+        }
+        
+        span {
+            color: #fff !important;
+        }
+        
+        &::before {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
+        }
+        
+        &:hover {
+            background: rgba(255, 255, 255, 0.2) !important;
+            border-color: rgba(255, 255, 255, 0.5) !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+            
+            svg {
+                color: #fff !important;
+                stroke: #fff !important;
+            }
+            
+            span {
+                color: #fff !important;
+            }
+        }
+    }
+    
+    @media(max-width: 768px) {
+        min-width: 0;
+    }
+}
+
+// CTA Section Buttons - For light backgrounds (pricing, writing service pages)
+// Usage: class="pageCta_btn pageCta_btn--primary actionBtn actionBtn--lg"
+// Note: The cta-section component automatically adds these classes based on variant
+.pageCta_btn {
+    flex: 1;
+    min-width: 160px;
+    
+    // Primary button - Design from pageHeader/headerTop
+    // Modern gradient with enhanced shadows (synchronized with base actionBtn--primary)
+    &--primary.actionBtn {
+        background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%) !important;
+        color: #fff !important;
+        border: none !important;
+        box-shadow: 0 4px 16px rgba(33, 150, 243, 0.35) !important;
+        
+        svg {
+            color: #fff !important;
+            stroke: #fff !important;
+        }
+        
+        span {
+            color: #fff !important;
+        }
+
+        &:hover {
+            box-shadow: 0 8px 24px rgba(33, 150, 243, 0.45) !important;
+            background: linear-gradient(135deg, #1976D2 0%, #2196F3 100%) !important;
+            transform: translateY(-2px) !important;
+            
+            svg {
+                transform: rotate(90deg) scale(1.1) !important;
+            }
+        }
+        
+        &:active {
+            transform: translateY(0) !important;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3) !important;
+        }
+    }
+    
+    // Outline button - Transparent with brand border
+    &--outline.actionBtn {
+        background: #fff !important;
+        color: rgb(var(--colorLv1)) !important;
+        border: 2px solid rgb(var(--colorLv1)) !important;
+        box-shadow: 0 2px 8px rgba(var(--colorLv1), 0.15) !important;
+        
+        svg {
+            color: rgb(var(--colorLv1)) !important;
+            stroke: rgb(var(--colorLv1)) !important;
+        }
+        
+        span {
+            color: rgb(var(--colorLv1)) !important;
+        }
+        
+        &::before {
+            background: linear-gradient(90deg, transparent, rgba(var(--colorLv1), 0.1), transparent) !important;
+        }
+
+        &:hover {
+            background: rgba(var(--colorLv1), 0.08) !important;
+            border-color: rgb(var(--colorLv2)) !important;
+            box-shadow: 0 4px 16px rgba(var(--colorLv1), 0.25) !important;
+            transform: translateY(-2px) !important;
+            
+            svg {
+                color: rgb(var(--colorLv2)) !important;
+                stroke: rgb(var(--colorLv2)) !important;
+                transform: rotate(90deg) scale(1.1) !important;
+            }
+            
+            span {
+                color: rgb(var(--colorLv2)) !important;
+            }
+        }
+        
+        &:active {
+            transform: translateY(0) !important;
+            box-shadow: 0 2px 8px rgba(var(--colorLv1), 0.15) !important;
+        }
+    }
+    
+    // Secondary button - Light gray variant
+    &--secondary.actionBtn {
+        background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%) !important;
+        color: #fff !important;
+        border: none !important;
+        box-shadow: 0 4px 16px rgba(107, 114, 128, 0.35) !important;
+        
+        svg {
+            color: #fff !important;
+            stroke: #fff !important;
+        }
+        
+        span {
+            color: #fff !important;
+        }
+
+        &:hover {
+            background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%) !important;
+            box-shadow: 0 8px 28px rgba(107, 114, 128, 0.45) !important;
+            transform: translateY(-2px) !important;
+            
+            svg {
+                transform: rotate(90deg) scale(1.1) !important;
+            }
+        }
+        
+        &:active {
+            transform: translateY(0) !important;
+            box-shadow: 0 4px 16px rgba(107, 114, 128, 0.35) !important;
+        }
+    }
+    
+    // Ghost button - White background with subtle shadow (synchronized with primary button)
+    &--ghost.actionBtn {
+        background: #fff !important;
+        color: rgb(var(--colorLv1)) !important;
+        border: none !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+        
+        svg {
+            color: rgb(var(--colorLv1)) !important;
+            stroke: rgb(var(--colorLv1)) !important;
+        }
+        
+        span {
+            color: rgb(var(--colorLv1)) !important;
+        }
+        
+        &::before {
+            background: linear-gradient(90deg, transparent, rgba(237, 242, 247, 0.8), transparent) !important;
+        }
+
+        &:hover {
+            background: #fff !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+            transform: translateY(-2px) !important;
+            
+            svg {
+                color: rgb(var(--colorLv2)) !important;
+                stroke: rgb(var(--colorLv2)) !important;
+                transform: rotate(90deg) scale(1.1) !important;
+            }
+            
+            span {
+                color: rgb(var(--colorLv2)) !important;
+            }
+        }
+        
+        &:active {
+            transform: translateY(0) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+// Post Card Action Button - Override for sidebar context
+// Keep primary button design but adjust size to match other postCard_action buttons
+.postCard_actionButton.actionBtn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 0.625rem 1rem !important;
+    font-size: 0.8125rem !important;
+    gap: 0.5rem !important;
+    white-space: nowrap !important;
+    
+    svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+    
+    // Keep primary button design - only override size
+    &.actionBtn--primary {
+        // Size overrides only, keep all primary styles
+    }
+}
+
