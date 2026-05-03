@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\RoutingController;
 use App\Helpers\Upload;
 use App\Models\CategoryPlace;
 use App\Models\Place;
@@ -20,6 +21,7 @@ use Illuminate\Http\Request;
 use Laravel\Scout\EngineManager;
 use Meilisearch\Client as MeilisearchClient;
 use Illuminate\Support\Facades\Log;
+use App\Services\HtmlCacheService;
 
 class PlaceController extends Controller {
 
@@ -168,6 +170,8 @@ class PlaceController extends Controller {
                 ]);
             }
             DB::commit();
+
+            $this->clearHtmlCacheForPlace($idPlace);
             
             $message        = [
                 'type'      => 'success',
@@ -210,6 +214,8 @@ class PlaceController extends Controller {
 
             if (!$info) return false;
 
+            $this->clearHtmlCacheForPlace($id);
+
             if (!empty($info->seo->image)) {
                 Upload::deleteWallpaper($info->seo->image);
             }
@@ -248,6 +254,24 @@ class PlaceController extends Controller {
         } catch (\Exception $exception){
             DB::rollBack();
             return false;
+        }
+    }
+
+    /**
+     * Xóa file cache HTML trang chi tiết địa điểm (mọi ngôn ngữ) sau khi sửa/xóa.
+     */
+    private function clearHtmlCacheForPlace($placeInfoId): void
+    {
+        if (empty($placeInfoId) || !config('app.cache_html', false)) {
+            return;
+        }
+        $htmlCacheService = app(HtmlCacheService::class);
+        $seoIds = RelationSeoPlaceInfo::where('place_info_id', $placeInfoId)->pluck('seo_id');
+        foreach ($seoIds as $seoId) {
+            $slugFull = Seo::where('id', $seoId)->value('slug_full');
+            if (!empty($slugFull)) {
+                $htmlCacheService->clear(RoutingController::buildNameCache($slugFull));
+            }
         }
     }
 }
