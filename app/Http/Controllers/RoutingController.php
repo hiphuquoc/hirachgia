@@ -377,9 +377,9 @@ class RoutingController extends Controller{
                 ->paginate(12);
 
         $htmlContent = '';
-        if(!empty($itemSeo->contents) && class_exists('\App\Http\Controllers\CategoryMoneyController')) {
-             $dataContent    = CategoryMoneyController::buildTocContentMain($itemSeo->contents, $language);
-             $htmlContent    = $dataContent['content'] ?? '';
+        if ($itemSeo->contents->isNotEmpty()) {
+            $dataContent = CategoryMoneyController::buildTocContentMain($itemSeo->contents, $language);
+            $htmlContent = $dataContent['content'] ?? '';
         }
 
         return view('main.categoryPlace.index', array_merge([
@@ -397,9 +397,9 @@ class RoutingController extends Controller{
         $item->load('files', 'categories.infoCategory.seo');
 
         $htmlContent = '';
-        if(!empty($itemSeo->contents) && class_exists('\App\Http\Controllers\CategoryMoneyController')) {
-             $dataContent    = CategoryMoneyController::buildTocContentMain($itemSeo->contents, $language);
-             $htmlContent    = $dataContent['content'] ?? '';
+        if ($itemSeo->contents->isNotEmpty()) {
+            $dataContent = CategoryMoneyController::buildTocContentMain($itemSeo->contents, $language);
+            $htmlContent = $dataContent['content'] ?? '';
         }
 
         // Lấy các địa điểm liên quan (cùng category)

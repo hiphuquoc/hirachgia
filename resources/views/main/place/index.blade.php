@@ -16,7 +16,7 @@
 @endpush
 
 @section('content')
-<div class="hirachgia-content">
+<div class="hirachgia-content hr-place-page">
 
     <!-- HEADER (Đồng bộ trang chủ) -->
     @include('main.home.menu')
@@ -208,12 +208,11 @@
                 <!-- Main Content -->
                 <div class="hr-place-content__main">
                     @if(!empty($htmlContent))
-                    <div class="hr-place-content__article">
-                        <h2 class="hr-place-content__heading">Giới thiệu</h2>
-                        <div class="contentBox">
+                    <article class="hr-place-content__article">
+                        <div class="hr-place-prose contentBox">
                             {!! $htmlContent !!}
                         </div>
-                    </div>
+                    </article>
                     @else
                     <div class="hr-place-content__empty">
                         <p>Nội dung chi tiết đang được cập nhật...</p>
